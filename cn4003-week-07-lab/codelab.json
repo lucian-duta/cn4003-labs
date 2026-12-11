@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-10T12:49:22Z",
+  "id": "cn4003-week-07-lab",
+  "duration": 60,
+  "title": "CN4003 Week 7 Lab: Developing a home page with HTML and CSS",
+  "authors": "CN4003 teaching team",
+  "summary": "Develop a home page with a horizontal navigation menu, a banner image, content and a footer using HTML and an external CSS file.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-07-lab"
+}

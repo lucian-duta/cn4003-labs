@@ -1,0 +1,576 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 8 Lab: Card Layout</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-08-lab"
+                  title="CN4003 Week 8 Lab: Card Layout"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>In this lab activity, we will use the code that <strong>we developed last week (week 7)</strong>, to add a new card-based layout to the home page, using .html and .CSS</p>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>Understand the benefits of different layouts for displaying content</li>
+<li>Apply techniques for a card-based layout</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>Visual Studio Code</li>
+<li>A web browser</li>
+<li>The <strong>week7-lab</strong> folder that you developed last week (week 7 lab)</li>
+<li>The images for the cards (project1.jpg, project2.jpg, project3.jpg) and the map image (map.jpg), included in the starter files</li>
+</ul>
+<p><a href="starter.zip" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the week 8 starter files</paper-button></a></p>
+<h3 is-upgraded>Prerequisites</h3>
+<ul>
+<li>The week 7 lab project (the <strong>week7-lab</strong> folder with <code>index.html</code>, <code>styles.css</code> and an <code>images</code> folder containing <code>main.jpg</code>)</li>
+</ul>
+<p>You keep working in the same <strong>week7-lab</strong> folder this week: all the new files go into it.</p>
+<h3 is-upgraded>What you&#39;ll hand in</h3>
+<p>Submit evidence of this lab as instructed by your tutor.</p>
+<p>The steps are as follows.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Open the week 7 project" duration="5">
+        <p><strong>1.1</strong> Locate the folder called <strong>week7-lab</strong> (that you had developed last week) and open that folder in Visual Studio Code. You would see an index.html file, a styles.css file and an images folder</p>
+<p class="image-container"><img alt="VS Code Explorer showing the WEEK7-LAB folder with an images folder containing main.jpg, plus index.html and styles.css" src="img/a22d1c3db2999f13.png"></p>
+<p><strong>1.2</strong> Open the <strong>index.html.</strong> The full code for the index.html file is as follows (or similar):</p>
+<aside class="special"><p>This is the code you wrote in week 7. You do not need to type it again: use it to check your file.</p>
+</aside>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+    &lt;meta charset=&#34;UTF-8&#34;&gt;
+    &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1.0&#34;&gt;
+    &lt;title&gt;Week 7 Lab&lt;/title&gt;
+    &lt;link rel=&#34;stylesheet&#34; href=&#34;styles.css&#34;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;nav class=&#34;top-menu&#34;&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&#34;index.html&#34;&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;about.html&#34;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;research.html&#34;&gt;Our Research&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;services.html&#34;&gt;Services&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;contact.html&#34;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+     &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;Multi Agent Systems Group&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;main&#34;&gt;
+      &lt;img src=&#34;./images/main.jpg&#34; alt=&#34;Main Image&#34; width=&#34;100%&#34; height=&#34;400px&#34;&gt;
+    &lt;/div&gt;
+
+
+    &lt;div class=&#34;content&#34;&gt;
+      &lt;p&gt;Welcome to the Multi Agent Systems Group! Our research focuses on the
+      design and development of autonomous agents and multi-agent systems.&lt;/p&gt;
+    &lt;/div&gt;
+
+
+    &lt;!--footer--&gt;
+   &lt;div class=&#34;footer&#34;&gt;
+     Copyrights reserved: Multi-Agent Systems Group
+   &lt;/div&gt;
+   &lt;!--end of footer--&gt;
+
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add the gallery, i.e. the structure for the card based layout" duration="10">
+        <p><strong>2.1</strong> Add the following code after the <code>&lt;div class=&#34;content&#34;&gt;....&lt;/div&gt;</code> but before the <code>&lt;div class=&#34;footer&#34;&gt;</code></p>
+<pre><code language="language-html" class="language-html">  &lt;!--start of gallery--&gt;
+
+  &lt;div class=&#34;gallerycontainer&#34;&gt;
+
+    &lt;!--start of row--&gt;
+    &lt;div class=&#34;row&#34;&gt;
+
+       &lt;!--adding 3 cards per row, note that in the css: card width is 30% and gallerycontainer width is 75%--&gt;
+         &lt;div class=&#34;card&#34;&gt;
+            &lt;img src=&#34;./images/project1.jpg&#34; alt=&#34;main image&#34;&gt;
+            &lt;div class=&#34;container&#34;&gt;
+                 &lt;a href=&#34;project1.html&#34;&gt; &lt;h4&gt;&lt;b&gt;Project 1&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt;Description&lt;/p&gt;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+          &lt;div class=&#34;card&#34;&gt;
+            &lt;img src=&#34;./images/project2.jpg&#34; alt=&#34;main image&#34;&gt;
+            &lt;div class=&#34;container&#34;&gt;
+                 &lt;a href=&#34;project2.html&#34;&gt; &lt;h4&gt;&lt;b&gt;Project 2&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt;Description&lt;/p&gt;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+         &lt;div class=&#34;card&#34;&gt;
+            &lt;img src=&#34;./images/project3.jpg&#34; alt=&#34;main image&#34;&gt;
+            &lt;div class=&#34;container&#34;&gt;
+                 &lt;a href=&#34;project1.html&#34;&gt; &lt;h4&gt;&lt;b&gt;Project 3&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt;Description&lt;/p&gt;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;&lt;!--end of row--&gt;
+
+     &lt;!--start of row--&gt;
+    &lt;div class=&#34;row&#34;&gt;
+
+       &lt;!--adding 3 cards per row, note that in the css: card width is 30% and   gallerycontainer width is 75%--&gt;
+
+        &lt;div class=&#34;card&#34;&gt;
+            &lt;img src=&#34;./images/project3.jpg&#34; alt=&#34;main image&#34;&gt;
+            &lt;div class=&#34;container&#34;&gt;
+               &lt;a href=&#34;project1.html&#34;&gt; &lt;h4&gt;&lt;b&gt;Project 4&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt;Description&lt;/p&gt; &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+
+        &lt;div class=&#34;card&#34;&gt;
+            &lt;img src=&#34;./images/project2.jpg&#34; alt=&#34;main image&#34;&gt;
+            &lt;div class=&#34;container&#34;&gt;
+                 &lt;a href=&#34;project1.html&#34;&gt; &lt;h4&gt;&lt;b&gt;Project 5&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt; Description&lt;/p&gt;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+         &lt;div class=&#34;card&#34;&gt;
+            &lt;img src=&#34;./images/project1.jpg&#34; alt=&#34;main image&#34;&gt;
+            &lt;div class=&#34;container&#34;&gt;
+                 &lt;a href=&#34;project1.html&#34;&gt; &lt;h4&gt;&lt;b&gt;Project 6&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt;Description&lt;/p&gt;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;&lt;!--end of row--&gt;
+
+
+   &lt;/div&gt; &lt;!--end of gallery--&gt;
+</code></pre>
+<p><strong>2.2</strong> Save the index.html file.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add the card images to the images folder" duration="5">
+        <p><strong>3.1</strong> Add 3 images called project1.jpg, project2.jpg and project3.jpg to the images folder. You can find the images below and save them to your images folder (they are also in the <code>images</code> folder of the starter files):</p>
+<p class="image-container"><img alt="Abstract network of glowing blue nodes over a circuit board, saved as project1.jpg" src="img/806725f53c23a8bf.jpg"></p>
+<p>project1.jpg</p>
+<p class="image-container"><img alt="Glowing speech bubble with three dots over a circuit board, saved as project2.jpg" src="img/5894f5ddc5932c72.jpg"></p>
+<p>project2.jpg</p>
+<p class="image-container"><img alt="Cluster of green, blue and purple cubes on a dark background, saved as project3.jpg" src="img/7fbbbfbfb0fc0f0a.jpg"></p>
+<p>project3.jpg</p>
+<p><strong>3.2</strong> Check if your VS Code project folder looks similar to this:</p>
+<p class="image-container"><img alt="VS Code Explorer showing WEEK7-LAB with an images folder containing main.jpg, project1.jpg, project2.jpg and project3.jpg, plus index.html and styles.css" src="img/9f7caba2b6e79dd8.png"></p>
+<p><strong>3.3</strong> Open your index.html file in the browser. It will look similar to the following:</p>
+<p class="image-container"><img alt="Browser showing the home page with the six project cards stacked one under another in a single column, unstyled, each with an image, an underlined Project heading and Description link" src="img/f266f1fcee0d1af.jpg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add the gallery and card styles to styles.css" duration="15">
+        <p><strong>4.1</strong> Locate the CSS file called <strong>styles.css</strong> and open it. The code is as follows (or similar):</p>
+<aside class="special"><p>This is the CSS you wrote in week 7. You do not need to type it again: use it to check your file. You add new code in 4.2.</p>
+</aside>
+<pre><code language="language-css" class="language-css">/* basic reset and font */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+/* top navigation menu */
+nav.top-menu {
+    background-color: rgb(227, 227, 235);
+
+}
+
+nav.top-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* center menu items horizontally */
+    font-family: &#39;Gill Sans&#39;, &#39;Gill Sans MT&#39;, Calibri, &#39;Trebuchet MS&#39;, sans-serif;
+}
+
+nav.top-menu a {
+    display: block;
+    padding: 14px 20px;
+    color: rgb(72, 72, 74);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+/* hover effect for each menu item */
+nav.top-menu a:hover {
+    background-color: #555;
+    color: white;
+}
+
+/*main banner image*/
+.main{
+    margin-bottom: 300 px;
+}
+
+.heading {
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2em;
+    font-family: &#39;Gill Sans&#39;, &#39;Gill Sans MT&#39;, Calibri, &#39;Trebuchet MS&#39;, sans-serif;
+}
+
+.content {
+    padding: 20px;
+    text-align: center;
+    width: 70%;
+    height: 20%;
+    margin: 0 auto; /* center horizontally */
+    border-style: outset;
+    background-color: rgb(242, 242, 247);
+    /*add spacing before and after the main content*/
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+/*footer*/
+
+ .footer{
+    margin-top: 100px;
+    padding-top: 30px;
+    background-color: rgb(242, 242, 247);
+    text-align: center;
+    height: 50px;
+ }
+</code></pre>
+<p><strong>4.2</strong> At the end of the .css file, i.e. after the .footer {....), add the following CSS code:</p>
+<pre><code language="language-css" class="language-css">/*Card Functionality*/
+
+.card {
+  /* shadows to create the card effect */
+  box-shadow: 0 4px 8px 0 rgba(149, 99, 99, 0.8);
+  transition: 0.5s;
+  width: 30%;
+  border-radius: 5px; /*for card rounded corners*/
+  margin-bottom: 25px;
+
+  img{
+    width: 100%;
+    border-radius: 5px 5px 0 0; /*rounded edges: top left and top right*/
+    height: 60%;
+  }
+
+}
+
+/* add a deeper shadow */
+.card:hover {
+  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.8);
+}
+
+/* Add some padding inside the card container */
+.container {
+  padding: 2px 16px;
+
+}
+
+/*changing the text into a link*/
+.container a{
+  color: rgb(0, 0, 0);
+  text-decoration: none; /*to remove the text underlining*/
+}
+
+/* the gallery */
+
+.gallerycontainer {
+    max-width: 75%;
+    margin: auto;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+</code></pre>
+<p><strong>4.3</strong> Refresh the <strong>index.html</strong> in your browser to see the output:</p>
+<p class="image-container"><img alt="Browser showing the styled home page: navigation bar, heading, banner image, welcome box, then six project cards with shadows and rounded corners in two rows of three, and the footer" src="img/beab237e04d70091.jpg"></p>
+<p><strong>4.4.</strong> Hover over the cards to see the effect of the transition. Also, hover over the text in the cards. The text in the cards are in the form of links. You can click on the link called Project 1 and you will note that it tries to open a page called project1.html. At present, since the project1.html is not yet created, you will see a &#34;File not found&#34; message.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create a new page called project1.html" duration="15">
+        <p>This page will look similar to the home page and it will have the same navigation menu bar, same heading, banner image and footer.</p>
+<p><strong>5.1</strong> Create a new file called project1.html in the week7-lab folder. Your project structure will look as follows:</p>
+<p class="image-container"><img alt="VS Code Explorer showing WEEK7-LAB with the images folder, index.html, a new project1.html and styles.css" src="img/d94270ca7cb53694.png"></p>
+<p><strong>5.2</strong> Open the project1.html file and add the following code:</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+    &lt;meta charset=&#34;UTF-8&#34;&gt;
+    &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1.0&#34;&gt;
+    &lt;title&gt;Multi Agent Systems Home Page&lt;/title&gt;
+    &lt;link rel=&#34;stylesheet&#34; href=&#34;styles.css&#34;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class=&#34;top-menu&#34;&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&#34;index.html&#34;&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;about.html&#34;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;research.html&#34;&gt;Our Research&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;services.html&#34;&gt;Services&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;contact.html&#34;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;Multi Agent Systems Group&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;main&#34;&gt;
+        &lt;img src=&#34;./images/main.jpg&#34; alt=&#34;Main Image&#34; width=&#34;100%&#34; height=&#34;400px&#34;&gt;
+    &lt;/div&gt;
+
+
+    &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;PROJECT DETAILS&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;row&#34;&gt;
+        &lt;div class=&#34;card&#34;&gt;
+            &lt;img src=&#34;./images/project2.jpg&#34; alt=&#34;main image&#34;&gt;
+            &lt;div class=&#34;container&#34;&gt;
+                &lt;h4&gt;&lt;b&gt;Project 1&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt;Project Start: Jan 2026&lt;/p&gt;
+                &lt;p&gt;Project Status: Ongoing&lt;/p&gt;
+                &lt;p&gt;Project Value: £500,250&lt;/p&gt;
+
+            &lt;/div&gt;
+
+
+        &lt;/div&gt;
+
+         &lt;div class=&#34;description&#34;&gt;
+                &lt;h4&gt;&lt;b&gt;Description&lt;/b&gt;&lt;/h4&gt;
+                &lt;p&gt;&gt; Project used an iterative and incremental development
+                     methodology
+                &lt;p&gt;&gt; Location:&lt;/p&gt;
+                &lt;img src=&#34;./images/map.jpg&#34; alt=&#34;map image&#34;&gt;
+        &lt;/div&gt;
+
+
+
+    &lt;/div&gt;
+
+
+   &lt;!--footer--&gt;
+   &lt;div class=&#34;footer&#34;&gt;
+     Copyrights reserved: Multi-Agent Systems Group
+   &lt;/div&gt;
+   &lt;!--end of footer--&gt;
+
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong>5.3</strong> Open the <strong>project1.html</strong> in your browser to see the output:</p>
+<p class="image-container"><img alt="Browser showing project1.html: navigation bar, heading, banner, PROJECT DETAILS heading, a Project 1 card with start date, status and value, and a Description with a broken map image placeholder" src="img/5eb48d1514229f82.jpg"></p>
+<p><strong>5.4</strong> Add an image called <strong>map.jpg</strong> to the <strong>images folder</strong>. The image can be downloaded from the following (it is also in the <code>images</code> folder of the starter files):</p>
+<p class="image-container"><img alt="Map of London and south-east England, saved as map.jpg" src="img/5ed80fd1e46e109f.jpg"></p>
+<p>Your project structure will look like this:</p>
+<p class="image-container"><img alt="VS Code Explorer showing WEEK7-LAB with an images folder containing main.jpg, map.jpg, project1.jpg, project2.jpg and project3.jpg, plus index.html, project1.html and styles.css" src="img/53a3f0a174471e6e.png"></p>
+<p><strong>5.5.</strong> Refresh the <strong>project1.html</strong> in your browser to see the output:</p>
+<p class="image-container"><img alt="Browser showing project1.html with the Project 1 card on the left and the Description on the right, now including the map of south-east England" src="img/27f9523e8a511f80.jpg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Style the description on project1.html" duration="8">
+        <p>Make changes to the styles.css file to add some styles for the new page you have just created.</p>
+<p><strong>6.1</strong> Open the styles.css file. At the end of the file, add the following code to the style the description in the page:</p>
+<pre><code language="language-css" class="language-css">/* description */
+
+  .description{
+    background-color: rgb(239, 239, 226);
+    width: 50%;
+    padding: 20px;
+    box-shadow: 0 4px 8px 0 rgba(149, 99, 99, 0.8);
+    border-radius: 5px; /*for card rounded corners*/
+    font-family: &#39;Gill Sans&#39;, &#39;Gill Sans MT&#39;, Calibri, &#39;Trebuchet MS&#39;, sans-serif, Cochin, Georgia, Times, &#39;Times New Roman&#39;, serif;
+    font-size: 20px;
+  }
+</code></pre>
+<p><strong>6.2.</strong> Refresh the <strong>project1.html</strong> in your browser to see the output:</p>
+<p class="image-container"><img alt="Browser showing project1.html where the Description is now a beige box with a shadow and rounded corners, containing the text and the map, beside the Project 1 card" src="img/384ba552819fadf1.jpg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Navigate from the home page to project1.html" duration="3">
+        <p>Click on the Home menu in the navigation bar. Once you are on the home page, click on the Project 1 to navigate to the new project1.html that you have created.</p>
+<p>You will note that you can now use the project 1 card to navigate to the project1.html page. You can create additional pages e.g. project2.html, project3.html etc and use the cards to access them.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="1">
+        <h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>Adding a gallery of cards (a gallery container with rows of three cards) to the home page in HTML</li>
+<li>Styling the cards with shadows, a hover effect, rounded corners and a flexbox row layout in CSS</li>
+<li>Turning the card text into links</li>
+<li>Creating a new project page (project1.html) and styling its description</li>
+</ul>
+<p>Your <strong>week7-lab</strong> folder now contains <code>index.html</code> (with the card gallery), <code>project1.html</code>, <code>styles.css</code> and an <code>images</code> folder with <code>main.jpg</code>, <code>map.jpg</code>, <code>project1.jpg</code>, <code>project2.jpg</code> and <code>project3.jpg</code> (as in the 5.4 screenshot). Keep it: the week 9 lab builds on it.</p>
+<p>END OF LAB 8</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

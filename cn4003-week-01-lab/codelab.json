@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-10T12:41:45Z",
+  "id": "cn4003-week-01-lab",
+  "duration": 43,
+  "title": "CN4003 Week 1 Lab: Lab Questions",
+  "authors": "CN4003 teaching team",
+  "summary": "Answer the week 1 lab questions on how web pages are served and tested, and explore web development IDEs.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-01-lab"
+}

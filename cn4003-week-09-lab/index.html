@@ -1,0 +1,638 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 9 Lab: JavaScript</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-09-lab"
+                  title="CN4003 Week 9 Lab: JavaScript"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>Last week (week 8), we developed a home page (index.html) that looks similar to the image below. We included a card-based layout and showed how those cards could link to other pages.</p>
+<p class="image-container"><img alt="Week 8 home page: top menu, Multi Agent Systems Group heading, banner image, welcome text, six project cards in two rows of three and a footer" src="img/be18049621ca9b45.jpeg"></p>
+<p>In this lab activity, we will use the code that <strong>we developed last week (week 8)</strong>, to add new JavaScript functionality. We will add the new functionality to the <strong>Contact Us</strong> page.</p>
+<h3 is-upgraded>How this codelab is organised</h3>
+<ol type="1">
+<li><strong>Main lab: steps 2 to 6</strong> (from the week 9 lab document). You add a Contact Us page with a form, form validation and JavaScript events to your website. Do these first, in order.</li>
+<li><strong>Extra practice from the week 9 lecture (Advanced JavaScript)</strong> (the steps after step 6). Do them after the main lab, in this order: <ul>
+<li>Lecture practice 1: Now Try this</li>
+<li>Lecture practice 2: Activity 9.1</li>
+<li>Lecture practice 3: Class Practice</li>
+<li>Lab Activity 9.1 (changes a page of your own website)</li>
+<li>Lab Activity 9.2 (changes a page of your own website)</li>
+</ul>
+</li>
+</ol>
+<aside class="warning"><p>&#34;Activity 9.1&#34; (lecture practice 2) and &#34;Lab Activity 9.1&#34; are two different activities with similar names.</p>
+</aside>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>Adding a form to a page</li>
+<li>Styling the form</li>
+<li>Adding form validation with a JavaScript function</li>
+<li>Adding JavaScript events (confirm and prompt message boxes)</li>
+<li>Making decisions (if statements), do loops and functions in JavaScript (lecture)</li>
+<li>Using buttons with JavaScript and validating a form (lecture)</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>Visual Studio Code</li>
+<li>A web browser</li>
+<li>The website folder you developed last week (week 8), with the files index.html, project1.html, styles.css and a subfolder called images</li>
+<li>For the Class Practice (lecture practice 3): the two images pic_bulbon.gif and pic_bulboff.gif from the w3schools page given in that step</li>
+</ul>
+<h3 is-upgraded>Prerequisites</h3>
+<ul>
+<li>The week 8 lab, finished. Your folder (still called <strong>week7-lab</strong> if you followed the week 7 and week 8 labs) needs <code>index.html</code>, <code>project1.html</code>, <code>styles.css</code> and an <code>images</code> folder with <code>main.jpg</code> and <code>project1.jpg</code>: the new page uses <code>main.jpg</code> as its banner, step 5 opens <code>project1.html</code> and step 6 displays <code>project1.jpg</code>.</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll hand in</h3>
+<p>Submit evidence of this lab as instructed by your tutor.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create the Contact Us page" duration="10">
+        <h3 is-upgraded>1.1 Open last week&#39;s folder</h3>
+<p>Locate the folder called week8-lab (or week7-lab or other), that you had developed last week and open that folder in Visual Studio Code. In this folder, you would normally have the files: index.html, project1.html, styles.css and a subfolder called images</p>
+<p class="image-container"><img alt="Visual Studio Code Explorer showing the WEEK7-LAB folder with an images subfolder, index.html, project1.html and styles.css" src="img/d94270ca7cb53694.png"></p>
+<aside class="special"><p>If you followed the week 7 and week 8 labs, your folder is still called <strong>week7-lab</strong>, as in the screenshots.</p>
+</aside>
+<h3 is-upgraded>1.2 Create contact.html</h3>
+<p>Create a new file called <strong>contact.html</strong> in the main folder. Your project structure will now look as follows:</p>
+<p class="image-container"><img alt="Visual Studio Code Explorer showing the WEEK7-LAB folder now containing contact.html alongside images, index.html, project1.html and styles.css" src="img/883278593be26f8f.png"></p>
+<h3 is-upgraded>1.3 Add the page code</h3>
+<p>Add the following code to the <strong>contact.html</strong> page</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+    &lt;meta charset=&#34;UTF-8&#34;&gt;
+    &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1.0&#34;&gt;
+    &lt;title&gt;Contact Us&lt;/title&gt;
+    &lt;link rel=&#34;stylesheet&#34; href=&#34;styles.css&#34;&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class=&#34;top-menu&#34;&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&#34;index.html&#34;&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;about.html&#34;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;research.html&#34;&gt;Our Research&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;services.html&#34;&gt;Services&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;contact.html&#34;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;Multi Agent Systems Group&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;main&#34;&gt;
+        &lt;img src=&#34;./images/main.jpg&#34; alt=&#34;Main Image&#34; width=&#34;100%&#34;
+        height=&#34;400px&#34;&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;CONTACT US&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;centerContent&#34;&gt;
+
+
+
+
+
+   &lt;/div&gt; &lt;!--end of centerContent--&gt;
+
+
+   &lt;!--footer--&gt;
+   &lt;div class=&#34;footer&#34;&gt;
+     Copyrights reserved: Multi-Agent Systems Group
+   &lt;/div&gt;
+   &lt;!--end of footer--&gt;
+
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 is-upgraded>1.4 Preview the page</h3>
+<p>Preview this page (contact.html) in the web browser. It would look as follows:</p>
+<p class="image-container"><img alt="Contact page in the browser: top menu, Multi Agent Systems Group heading, banner image, CONTACT US heading and the footer, with no content between the heading and the footer" src="img/17f6488a00fe296a.jpeg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a form to contact.html" duration="8">
+        <h3 is-upgraded>2.1 Add the form</h3>
+<p>In the contact.html code, you will note that there is a <code>&lt;div&gt;</code> which has a style called &#34;centerContent&#34; as follows:</p>
+<pre><code language="language-html" class="language-html">&lt;div class=&#34;centerContent&#34;&gt;
+
+
+
+
+&lt;/div&gt; &lt;!--end of centerContent--&gt;
+</code></pre>
+<p>We will add a form in that div. This form will allow a user to enter an email address and a password.</p>
+<pre><code language="language-html" class="language-html">&lt;form&gt;
+    Email Address&lt;br&gt;
+    &lt;input type=&#34;text&#34; id=&#34;txtEmail&#34; name=&#34;txtEmail&#34; size=&#34;40&#34;
+    placeholder=&#34;Enter your email address&#34;&gt;&lt;br&gt;&lt;br&gt;
+    Password&lt;br&gt;
+    &lt;input type=&#34;password&#34; name=&#34;txtPassword&#34; size=&#34;40&#34;
+    placeholder=&#34;Enter your password&#34;
+    title=&#34;Password&#34;&gt;&lt;br&gt;&lt;br&gt;
+    &lt;input type=&#34;button&#34; name=&#34;btnRegister&#34; value=&#34;Register&#34;
+    onClick=&#34;validationCheck(this.form)&#34;&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 is-upgraded>2.2 Refresh the page</h3>
+<p>Refresh the contact.html page in the browser.</p>
+<p class="image-container"><img alt="Contact page showing the unstyled form under CONTACT US: Email Address and Password text boxes with placeholder text and a Register button, aligned to the left" src="img/eef1897f892d4fd1.jpeg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Style the form" duration="8">
+        <h3 is-upgraded>3.1 Add the CSS</h3>
+<p>Add the following css code at the end of the <strong>styles.css:</strong></p>
+<pre><code language="language-css" class="language-css">    /*contact page*/
+  .centerContent{
+    margin:auto; /*center the div */
+    background-color: rgb(227, 233, 239);
+    justify-content: center; /* horizontal alignment */
+    align-items: center; /* vertical alignment */
+    height: 100vh; /* full viewport height */
+    border: 2px solid rgb(205, 205, 232);
+    width: 50%;
+    padding: 20px;
+    box-shadow: 0 4px 8px 0 rgba(149, 99, 99, 0.8);
+    border-radius: 5px; /*for card rounded corners*/
+    font-family: &#39;Gill Sans&#39;, &#39;Gill Sans MT&#39;, Calibri, &#39;Trebuchet MS&#39;, sans-serif, Cochin, Georgia, Times, &#39;Times New Roman&#39;, serif;
+    font-size: 20px;
+  }
+</code></pre>
+<h3 is-upgraded>3.2 Refresh the page</h3>
+<p>Refresh the contact.html page in the browser.</p>
+<p class="image-container"><img alt="Contact page with the form inside a centred light grey-blue box with a border, rounded corners and a shadow" src="img/3837fdd51e7e23bc.jpeg"></p>
+<aside class="warning"><p>Clicking on the Register button will not have any effect, as we have not yet added the code for the button click event.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add form validation" duration="12">
+        <p>In this section, we will add the form validation, i.e. we will check if the user has entered the email address in the appropriate format and whether the user has entered the password. If the email address is in the correct form and the password has been entered, the user will be redirected to another page</p>
+<p>For the form validation, we will create a function in JavaScript called <strong>validationCheck()</strong>. This function will be called when the Register button is clicked. The function <strong>validationCheck()</strong> will validate whether the email address and passwords have been entered. It will also check if the email address contains the @ sign. If all the details have been correctly entered, the user will be redirected to the <strong>project1.html</strong> page (which you had created last week)</p>
+<h3 is-upgraded>4.1 Add the validation function</h3>
+<p>Enter the following JavaScript code in the <strong><code>&lt;head&gt; &lt;/head&gt;</code></strong> section of the contact.html page</p>
+<pre><code language="language-html" class="language-html"> &lt;script language=&#34;JavaScript&#34;&gt;
+        function validationCheck(form)
+        {
+            if (form.txtEmail.value == &#34;&#34;)
+            {
+                alert(&#34;Please enter the Email Address!&#34;);
+            }
+            else if (form.txtEmail.value == &#34;&#34; ||
+            form.txtEmail.value.indexOf(&#39;@&#39;) == -1)
+            {
+                alert(&#34;The Email Address is not valid!&#34;);
+            }
+            else if (form.txtPassword.value == &#34;&#34;)
+            {
+                alert(&#34;Please enter the Password!&#34;);
+            }
+            else
+            {
+                window.location.href = &#34;project1.html&#34;;
+            }
+
+        }
+    &lt;/script&gt;
+</code></pre>
+<h3 is-upgraded>4.2 Test the validation</h3>
+<p>Refresh the contact.html page in the browser.</p>
+<ul>
+<li>Click on the Register button to see what happens. <ul>
+<li>An appropriate alert message will be displayed</li>
+</ul>
+</li>
+<li>Enter an email address e.g. name.uel.ac.uk and click on Register <ul>
+<li>An alert message &#34;The email address is not valid&#34; will be displayed</li>
+</ul>
+</li>
+<li>Enter an email address e.g. name@uel.ac.uk <ul>
+<li>An alert message about the missing password will be displayed</li>
+</ul>
+</li>
+<li>Enter a random password and click on Register <ul>
+<li>You will be redirected to the project1.html page</li>
+</ul>
+</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add JavaScript events (message boxes)" duration="12">
+        <p>We will now add some more JavaScript events to the contact.html page. We will use JavaScript code to <strong>ask the user to enter their name</strong> and <strong>ask them whether they would like to accept cookies</strong> and <strong>whether they would like to display a profile image on the contact us form.</strong></p>
+<h3 is-upgraded>5.1 Add the script</h3>
+<p>In the contact.html, inside the <code>&lt;div class=&#34;centerContent&#34;&gt;</code> and <strong>before the start of the </strong></p>
+<p><strong><code>&lt;form&gt;</code></strong> add the following JavaScript code:</p>
+<pre><code language="language-html" class="language-html"> &lt;script lang=&#34;JavaScript&#34;&gt;
+    confirmCookies = confirm(&#34;Would you like to enable cookies?&#34;);
+
+    username = prompt(&#34;Please enter your First name: &#34;)
+
+    if(username)
+    {
+        document.write(&#34;Welcome to our site &lt;strong&gt;&#34; + username +
+        &#34;&lt;/strong&gt;&lt;br&gt;&lt;br&gt;&#34;);
+    }
+    else{
+        document.write(&#34;Welcome to our site &lt;strong&gt;Guest&lt;/strong&gt;&lt;br&gt;&lt;br&gt;&#34;);
+    }
+
+    response = confirm(&#34;Would you like to display the image?&#34;);
+
+    if(confirmCookies == true)
+    {
+        document.write(&#34;&lt;p&gt;&lt;strong&gt;Cookies Policy: &lt;/strong&gt; Cookies have been enabled&lt;/p&gt;&#34;);
+    }
+    else{
+        document.write(&#34;&lt;p&gt;&lt;strong&gt;Cookies Policy: &lt;/strong&gt; Cookies have been disabled&lt;/p&gt;&#34;);
+    }
+
+    if(response == true)
+    {
+        document.write(&#34;&lt;br&gt;&lt;br&gt;&lt;img src=&#39;./images/project1.jpg&#39; width=&#39;200px&#39; height=&#39;150px&#39;&gt;&#34;);
+    }
+    else
+    {
+        document.write(&#34;&lt;p&gt;Image is not displayed &lt;/p&gt;&#34;);
+    }
+
+&lt;/script&gt;
+</code></pre>
+<h3 is-upgraded>5.2 Try different inputs</h3>
+<p>Refresh the contact.html page in the browser</p>
+<ul>
+<li>Note the message boxes which are displayed</li>
+<li>Depending on the inputs in the message boxes, the outputs will differ. <ul>
+<li>E.g. if you <strong>accept</strong> cookies, <strong>enter your Name</strong> and <strong>accept</strong> to display the profile image the following is displayed:</li>
+</ul>
+</li>
+</ul>
+<p class="image-container"><img alt="Contact form box showing “Welcome to our site User1”, “Cookies Policy: Cookies have been enabled” and the project image above the Email Address and Password fields" src="img/a1a562d4d7e0fcf1.jpeg"></p>
+<ul>
+<li>E.g. if you <strong>decline</strong> cookies, <strong>do not enter your Name</strong> and <strong>do not accept to display</strong> the profile image the following is displayed:</li>
+</ul>
+<p class="image-container"><img alt="Contact form box showing “Welcome to our site Guest”, “Cookies Policy: Cookies have been disabled” and “Image is not displayed” above the Email Address and Password fields" src="img/34e2e48111c8b92b.jpeg"></p>
+<ul>
+<li>Refresh the contact.html page in the browser to try different inputs</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lecture practice 1: Making decisions (Now Try this)" duration="5">
+        <p>This activity comes from the week 9 lecture (Making Decisions).</p>
+<h3 is-upgraded>Background from the lecture</h3>
+<p>When creating scripts, there are times when we have more than one option that we would like to explore. Depending on the input, the script could produce different values. In essence, the script makes a decision depending on the situation.</p>
+<p>Comparison Operators:</p>
+<ul>
+<li><code>==</code> (is Equal to)</li>
+<li><code>!=</code> and <code>&lt;&gt;</code> (is not Equal to)</li>
+<li><code>&gt;</code> (Greater than)</li>
+<li><code>&lt;</code> (Less than)</li>
+<li><code>&gt;=</code> (Greater than or equal)</li>
+<li><code>&lt;=</code> (Less than or equal)</li>
+</ul>
+<h3 is-upgraded>Your task: Now Try this</h3>
+<ul>
+<li>Write the formula for this case.</li>
+<li>If the <strong>PRICE</strong> is more than £100, apply 10% discount. Otherwise, no discount.</li>
+</ul>
+<pre>If PRICE &gt; £100 Then
+Apply 10%
+EndIF
+</pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lecture practice 2: Logical operators and do loops (Activity 9.1)" duration="10">
+        <p>This activity comes from the end of Part 1 of the week 9 lecture. It uses the logical operators and the do loop shown in the lecture.</p>
+<h3 is-upgraded>Background from the lecture</h3>
+<h4 is-upgraded>Logical operators</h4>
+<p>Logical Operators tend to happen when we have more than one condition at the same time.</p>
+<ul>
+<li><code>&amp;&amp;</code> (AND)</li>
+<li><code>||</code> (OR)</li>
+<li><code>!</code> (NOT)</li>
+</ul>
+<p>The lecture example:</p>
+<pre><code language="language-js" class="language-js">if (Overall &gt;= 40) &amp;&amp; (Individual &gt;= 30)
+{document.write(‘You passed.&#39;);}
+Else
+{document.write(‘You did not pass.&#39;);}
+</code></pre>
+<h4 is-upgraded>Do loop</h4>
+<pre><code language="language-js" class="language-js">var P = 0;
+do {
+P = P + 1
+document.write(&#34;Hello World&#34;); document.write(&#34;&lt;/BR&gt;&#34;);
+} while ( P &lt; 4);
+</code></pre>
+<p>The lecture shows the output:</p>
+<pre>Hello World
+Hello World
+Hello World
+Hello World
+</pre>
+<h3 is-upgraded>Your task: Activity 9.1</h3>
+<aside class="warning"><p>This is not the same activity as Lab Activity 9.1, which comes later.</p>
+</aside>
+<p><strong>Activity 9.1.</strong> Try these codes and tell us what they generate:</p>
+<p><strong>Case 1:</strong> Run the programme</p>
+<pre><code language="language-js" class="language-js">var X = 0;
+do {
+X = X + 1
+document.write(&#34;I can do JavaScript!&#34;); document.write(&#34;&lt;/BR&gt;&#34;);
+} while ( X &lt;=10);
+</code></pre>
+<p><strong>Case 2:</strong> Student gets overall 70% but one of the individual assessment 35%.</p>
+<pre><code language="language-js" class="language-js">if (Overall &gt;= 50) &amp;&amp; (Individual &gt;= 40)
+{document.write(‘You passed.&#39;);}
+Else
+{document.write(‘You did not pass.&#39;);}
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lecture practice 3: Functions and buttons (Class Practice)" duration="12">
+        <p>This step follows Part 2 of the week 9 lecture.</p>
+<h3 is-upgraded>Background from the lecture</h3>
+<h4 is-upgraded>Functions</h4>
+<ul>
+<li>A function allows you to group together a block of code that perform a specific task.</li>
+<li>You are then able to &#34;Call&#34; this function as many times as you need.</li>
+<li>This saves you time having to write the code again and again.</li>
+</ul>
+<p>The Code:</p>
+<pre><code language="language-js" class="language-js">function Greetings() {
+  document.write(&#34;Hello World&#34;);
+}
+</code></pre>
+<p>How do you call it?</p>
+<pre><code language="language-js" class="language-js">Greetings();
+</code></pre>
+<p>We could do calculations:</p>
+<pre><code language="language-js" class="language-js">function Additions(X,Y) {
+  document.write(&#34;The total is &#34;);
+  document.write(X+Y);
+}
+</code></pre>
+<p>How do you call it?</p>
+<pre><code language="language-js" class="language-js">Additions(4,10);
+</code></pre>
+<p>The total is 14</p>
+<p><code>Additions(12, 4)</code> gives: The total is 16</p>
+<h3 is-upgraded>Your task: Class Practice</h3>
+<p>We shall practice several examples: <a href="https://www.w3schools.com/js/js_examples.asp" target="_blank">https://www.w3schools.com/js/js_examples.asp</a></p>
+<h4 is-upgraded>Buttons and JavaScript</h4>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h2&gt;What Can JavaScript Do?&lt;/h2&gt;
+
+&lt;p id=&#34;demo&#34;&gt;JavaScript can change HTML content.&lt;/p&gt;
+
+&lt;button type=&#34;button&#34; onclick=&#39;document.getElementById(&#34;demo&#34;).innerHTML = &#34;Hello JavaScript!&#34;&#39;&gt;Click Me!
+&lt;/button&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser showing the heading What Can JavaScript Do?, the text JavaScript can change HTML content. and a Click Me! button" src="img/bbf77997939aa8b4.png"></p>
+<p class="image-container"><img alt="The same page after clicking Click Me!: the text now reads Hello JavaScript!" src="img/caf2cd67602bfd02.png"></p>
+<h4 is-upgraded>Turn light on and off</h4>
+<p><a href="https://www.w3schools.com/html/tryit.asp?filename=tryhtml_script_attribute" target="_blank">https://www.w3schools.com/html/tryit.asp?filename=tryhtml_script_attribute</a></p>
+<p>Before you can do this code, you will need to download two images from the page: pic_bulbon.gif and pic_bulboff.gif</p>
+<pre><code language="language-html" class="language-html">&lt;button onclick=&#34;document.getElementById(&#39;myImage&#39;).src=&#39;pic_bulbon.gif&#39;&#34;&gt;Turn on the light&lt;/button&gt;
+
+&lt;img id=&#34;myImage&#34; src=&#34;pic_bulboff.gif&#34; style=&#34;width:100px&#34;&gt;
+
+&lt;button onclick=&#34;document.getElementById(&#39;myImage&#39;).src=&#39;pic_bulboff.gif&#39;&#34;&gt;Turn off the light&lt;/button&gt;
+</code></pre>
+<p class="image-container"><img alt="Page with Turn on the light and Turn off the light buttons and a lit yellow light bulb between them" src="img/f33f4e2007d5f8fc.png"></p>
+<p class="image-container"><img alt="The same page with the light bulb switched off (grey)" src="img/57170d105e56ca48.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Activity 9.1: Change the banner image using a button click" duration="8">
+        <p>This activity comes from Part 2 of the week 9 lecture, after the Class Practice examples in the previous step.</p>
+<h3 is-upgraded>Your task</h3>
+<ul>
+<li><strong>Lab Activity 9.1.</strong> Add the following functionality: <strong>Change the banner image using a button click,</strong> in any of the pages you created before.</li>
+<li>Test it.</li>
+<li>Save it.</li>
+<li>If you feel like being creative, change the code.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Activity 9.2: Add form validation to one of your pages" duration="15">
+        <p>This step follows Part 3 of the week 9 lecture. Steps 3 to 5 of this lab already added form validation to contact.html; the lecture example in this step is a second, separate example.</p>
+<h3 is-upgraded>Background from the lecture</h3>
+<p class="image-container"><img alt="A form with First Name, Last Name, EMail, Phone, Address and Country fields and a Submit button, with an alert listing Please enter your First Name, Please enter your Last Name and Email : Required Field" src="img/a0c683609c581ad5.png"></p>
+<h4 is-upgraded>Form Validation example</h4>
+<pre><code language="language-html" class="language-html">&lt;html&gt;
+&lt;head&gt;
+    &lt;Title&gt; Form Validation Example &lt;/Title&gt;
+    &lt;script language=&#34;JavaScript&#34;&gt;
+        function ValidationCheck(form) {
+                if (form.NameInput.value == &#34;&#34;)
+                alert(&#34;You forgot to put anything for Name!&#34;)
+                if (form.EmailInput.value == &#34;&#34; || form.EmailInput.value.indexOf(&#39;@&#39;) == -1)
+                alert(&#34;You did not put a valid Email!&#34;);
+        }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form name=&#34;DemoForm&#34;&gt;
+    &lt;/br&gt;
+        Please enter your name: &lt;input type=&#34;text&#34; name=&#34;NameInput&#34;&gt; &lt;/br&gt;
+        Please enter your e-mail address: &lt;input type=&#34;text&#34; name=&#34;EmailInput&#34;&gt;&lt;/br&gt;
+    &lt;/br&gt;
+    &lt;input type=&#34;button&#34; name=&#34;button1&#34; value=&#34;Test Input&#34; onClick=&#34;ValidationCheck(this.form)&#34;&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h4 is-upgraded>Outcome</h4>
+<p class="image-container"><img alt="Browser tab titled Form Validation Example with a name text box, an e-mail address text box and a Test Input button" src="img/102c938a3a7c6fab.png"></p>
+<p class="image-container"><img alt="JavaScript alert: You forgot to put anything for Name!" src="img/bef0e86469e753f7.png"></p>
+<p class="image-container"><img alt="JavaScript alert: You did not put a valid Email!" src="img/1b7403ea2de6f32f.png"></p>
+<h3 is-upgraded>Your task</h3>
+<p><strong>Lab Activity 9.2.</strong> Add form validation to any of the web pages that you created before</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="2">
+        <h3 is-upgraded>Note</h3>
+<p>If you combine the lab work that you did in weeks 7, 8 and this week (week 9), you will note that you have been able to create a website, with multiple pages, with each page having different types of functionalities. You should now be able to complete the implementation of your website for the assignment Tasks 4, 5 and 6.</p>
+<h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>Creating a Contact Us page with a form</li>
+<li>Styling the form</li>
+<li>Form validation with the validationCheck() function</li>
+<li>JavaScript events with confirm and prompt message boxes</li>
+<li>Lecture practice: making decisions, do loops, functions, buttons, Lab Activity 9.1 (change the banner image using a button click) and Lab Activity 9.2 (add form validation)</li>
+</ul>
+<p>After steps 2 to 6 your website folder also contains <code>contact.html</code>, with the form, the <code>validationCheck()</code> function and the message-box script, and <code>styles.css</code> has the new <code>.centerContent</code> rule.</p>
+<p>END OF LAB WEEK 9</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

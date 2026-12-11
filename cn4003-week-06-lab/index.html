@@ -1,0 +1,543 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 6 Lab: Animations using CSS</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-06-lab"
+                  title="CN4003 Week 6 Lab: Animations using CSS"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>In this lab you work through the CSS animation examples from the Week 6 lecture (transitions, a simple animated menu, and a project gallery with blur and bounce effects), then use them to add animated menu elements and an image gallery to the web page you created in previous lab sessions.</p>
+<p>The four example steps (Using transitions to Creating a project gallery using CSS) follow the lecture; each names the starter folder that holds its files. The lab task itself is in the step <strong>Lab Week 6: Add an animated menu and an image gallery to your web page</strong>.</p>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>Understand the benefits of animations in web pages</li>
+<li>Compare and contrast different types of animations that can be created using CSS</li>
+<li>Apply transition techniques for different features of a website</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>A code editor (e.g. Visual Studio Code)</li>
+<li>A web browser</li>
+<li>The web page that you created in previous lab sessions (using divs)</li>
+</ul>
+<h3 is-upgraded>Starter files</h3>
+<p>The starter files contain the lecture examples used in this lab, one folder per example:</p>
+<table>
+<tr><th scope="col" colspan="1" rowspan="1"><p>Folder</p>
+</th><th scope="col" colspan="1" rowspan="1"><p>Files</p>
+</th><th scope="col" colspan="1" rowspan="1"><p>Used in</p>
+</th></tr>
+<tr><td colspan="1" rowspan="1"><p><code>part 1</code></p>
+</td><td colspan="1" rowspan="1"><p><code>index.html</code>, <code>styles.css</code></p>
+</td><td colspan="1" rowspan="1"><p>Using transitions</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>part 2</code></p>
+</td><td colspan="1" rowspan="1"><p><code>menu.html</code>, <code>newstyle.css</code>, <code>images/</code></p>
+</td><td colspan="1" rowspan="1"><p>Creating a simple animated menu</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>part 3</code></p>
+</td><td colspan="1" rowspan="1"><p><code>menu.html</code>, <code>newstyle.css</code>, <code>images/</code></p>
+</td><td colspan="1" rowspan="1"><p>Updating the simple animated menu</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>part 4</code></p>
+</td><td colspan="1" rowspan="1"><p><code>projects.html</code>, <code>styles.css</code>, <code>images/project1.jpg</code> to <code>project6.jpg</code></p>
+</td><td colspan="1" rowspan="1"><p>Creating a project gallery using CSS</p>
+</td></tr>
+</table>
+<aside class="special"><p>Each folder contains the finished version of that example. <code>part 2</code> is the menu before the update and <code>part 3</code> is the menu after the update, so you can compare them.</p>
+</aside>
+<p><a href="starter.zip" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the week 6 starter files</paper-button></a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Using transitions" duration="15">
+        <aside class="special"><p>The finished example is in the <code>part 1</code> folder of the starter files. Its <code>index.html</code> has one extra item, <code>My Account</code>.</p>
+</aside>
+<p>Transitions are properties that allow CSS elements to change from one state to another.</p>
+<p class="image-container"><img alt="Browser showing the menu items Home, About Us, Our Research and Contact Us in small plain text" src="img/80c805edcff8ff88.png"></p>
+<p>On hover, the item under the mouse grows:</p>
+<p class="image-container"><img alt="Browser after hovering over Our Research, which is shown in a much larger font than the other items" src="img/c588a2a5b31034ce.png"></p>
+<p class="image-container"><img alt="Browser after hovering over Contact Us, which is shown in a much larger font than the other items" src="img/775a9beb1ada4ebd.png"></p>
+<h3 is-upgraded>Example: index.html</h3>
+<pre><code language="language-html" class="language-html">&lt;!doctype html&gt;
+&lt;html&gt;
+ &lt;head&gt;
+   &lt;title&gt;Adding Animations to Web Pages&lt;/title&gt;
+   &lt;link rel=&#34;stylesheet&#34; href=&#34;styles.css&#34; &gt;
+ &lt;/head&gt;
+
+ &lt;body&gt;
+
+    &lt;div class=&#34;target&#34;&gt;Home&lt;/div&gt;
+    &lt;div class=&#34;target&#34;&gt;About Us&lt;/div&gt;
+    &lt;div class=&#34;target&#34;&gt;Our Research&lt;/div&gt;
+    &lt;div class=&#34;target&#34;&gt;Contact Us&lt;/div&gt;
+
+ &lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre>
+<h3 is-upgraded>Example: styles.css</h3>
+<pre><code language="language-css" class="language-css">.target {
+    font-size: 20px;
+    transition: font-size;
+    transition-duration: 4s;
+ }
+
+  .target:hover {
+    font-size: 36px;
+  }
+</code></pre>
+<ul>
+<li>The transition property is defined in the target class to change the font size from 20 px to 36 px</li>
+<li>The transition property is defined in the element&#39;s original value</li>
+</ul>
+<h3 is-upgraded>Transition properties</h3>
+<table>
+<tr><th scope="col" colspan="1" rowspan="1"><p>Property</p>
+</th><th scope="col" colspan="1" rowspan="1"><p>Value</p>
+</th><th scope="col" colspan="1" rowspan="1"><p>Description</p>
+</th></tr>
+<tr><td colspan="1" rowspan="1"><p>transition-duration</p>
+</td><td colspan="1" rowspan="1"><p>Seconds or milliseconds</p>
+</td><td colspan="1" rowspan="1"><p>Duration for the transition effect to complete</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>transition-delay</p>
+</td><td colspan="1" rowspan="1"><p>Seconds or milliseconds</p>
+</td><td colspan="1" rowspan="1"><p>Defines the delay before the transition animation begins</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Transition-timing-function</p>
+</td><td colspan="1" rowspan="1"><p>ease-in<br>ease-out<br>ease-in-out<br>linear<br>step-start<br>step-end<br>cubic-bezier(n,n,n,n)</p>
+</td><td colspan="1" rowspan="1"><p>Defines the speed of the animation effect</p>
+</td></tr>
+</table>
+<h3 is-upgraded>Using transitions: adding transition properties</h3>
+<p>These properties are added to <code>styles.css</code>:</p>
+<pre><code language="language-css" class="language-css">.target {
+    font-size: 20px;
+    color: blue;
+    transition: font-size;
+    transition-duration: 4s;
+    transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+
+ }
+
+  .target:hover {
+    font-size: 36px;
+    color: green;
+  }
+</code></pre>
+<p class="image-container"><img alt="Browser showing the four menu items in blue" src="img/eccb6b0d30a9422e.png"></p>
+<p>On hover:</p>
+<p class="image-container"><img alt="Browser after hovering over Our Research, which is now larger and green while the other items stay blue" src="img/a310a56b94a5e32f.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Creating a simple animated menu" duration="20">
+        <aside class="special"><p>The <code>part 2</code> folder of the starter files contains this menu (with <code>documents.svg</code> as the icon for About Us, Our Research and Contact Us) and the icons in <code>images/</code>.</p>
+</aside>
+<p class="image-container"><img alt="A dark blue vertical menu with the items Home, About Us, Our Research and Contact Us, each with an icon" src="img/662e9f722012b06f.png"></p>
+<p>On hover, the background of the item under the mouse changes to a lighter blue:</p>
+<p class="image-container"><img alt="The same menu with the Our Research item highlighted in a lighter blue" src="img/536fc9e306b50b8.png"></p>
+<h3 is-upgraded>menu.html</h3>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+  &lt;title&gt;CSS Menu&lt;/title&gt;
+  &lt;link rel=&#34;stylesheet&#34; href=&#34;newstyle.css&#34;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&#34;menu&#34;&gt;
+    &lt;ul&gt;
+      &lt;li&gt;
+        &lt;a href=&#34;#&#34;&gt;
+          &lt;img src=&#34;./images/new.svg&#34;&gt;
+          &lt;span&gt;Home&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+
+      &lt;li&gt;
+        &lt;a href=&#34;#&#34;&gt;
+          &lt;img src=&#34;./images/recent.svg&#34;&gt;
+          &lt;span&gt;About Us&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+
+      &lt;li&gt;
+        &lt;a href=&#34;#&#34;&gt;
+          &lt;img src=&#34;./images/search.svg&#34;&gt;
+          &lt;span&gt;Our Research&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+
+      &lt;li&gt;
+        &lt;a href=&#34;#&#34;&gt;
+          &lt;img src=&#34;./images/contact1.jpg&#34;&gt;
+          &lt;span&gt;Contact Us&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+
+    &lt;/ul&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 is-upgraded>newstyle.css</h3>
+<pre><code language="language-css" class="language-css">* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .menu {
+    width: 300px;
+    background-color: #093c9b;
+    padding: 10px;
+    height: 100vh;
+  }
+
+  ul li {
+    list-style: none;
+    padding: 10px 15px;
+    background-color: #053081;
+    border-radius: 10px;
+    margin: 10px;
+    transition: background-color;
+    transition-property: background-color;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+  }
+
+ul li:hover {
+    background-color: #2059b6;
+  }
+
+  ul li a {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    font-family: &#39;Verdana&#39;, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  ul li a img {
+    width: 20px;
+    height: 20px;
+  }
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Updating the simple animated menu" duration="15">
+        <aside class="special"><p>The finished updated menu is in the <code>part 3</code> folder of the starter files.</p>
+</aside>
+<p>Increasing the weight of the fonts and increasing icon size on hover.</p>
+<p class="image-container"><img alt="The animated menu with all items in normal weight and small icons" src="img/ddaecc7e6479329c.png"></p>
+<p>On hover:</p>
+<p class="image-container"><img alt="The same menu with About Us highlighted, its text in bold and its icon slightly larger" src="img/f6884ab1578a07ee.png"></p>
+<h3 is-upgraded>Updating newstyle.css</h3>
+<p>Add the following to the css file (<code>newstyle.css</code>):</p>
+<pre><code language="language-css" class="language-css">ul li:hover a {
+  font-weight: bold;
+}
+
+ul li:hover a img {
+  width: 24px;
+  height: 24px;
+}
+</code></pre>
+<p>Add the transition to the following style (the existing <code>ul li a</code> rule):</p>
+<pre><code language="language-css" class="language-css">ul li a {
+
+  transition: font-weight 0.5s;
+}
+</code></pre>
+<p>Add the transition to the following style (the existing <code>ul li a img</code> rule):</p>
+<pre><code language="language-css" class="language-css">ul li a img {
+
+  transition: all 0.5s;
+}
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Creating a project gallery using CSS" duration="20">
+        <aside class="special"><p>The finished gallery, including the six project images, is in the <code>part 4</code> folder of the starter files (<code>projects.html</code> and <code>styles.css</code>).</p>
+</aside>
+<p class="image-container"><img alt="A Project List page with six project images in two rows of three, each captioned Project 1 to Project 6" src="img/fd1ba20d40b4810b.jpeg"></p>
+<p>On hover:</p>
+<p class="image-container"><img alt="The same page with the Project 1 image blurred and desaturated while the other images are unchanged" src="img/187d228c0f64f031.jpeg"></p>
+<p>Effects include:</p>
+<ul>
+<li>blur and bounce</li>
+</ul>
+<h3 is-upgraded>projects.html</h3>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+  &lt;title&gt;Product Gallery&lt;/title&gt;
+&lt;link rel=&#34;stylesheet&#34; href=&#34;styles.css&#34;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;Project List&lt;/h1&gt;
+
+  &lt;div class=&#34;container&#34;&gt;
+
+    &lt;div class=&#34;row&#34;&gt;
+        &lt;div class=&#34;product&#34;&gt;
+              &lt;img src=&#34;./images/project1.jpg&#34;&gt;
+              Project 1
+         &lt;/div&gt;
+
+         &lt;div class=&#34;product&#34;&gt;
+              &lt;img src=&#34;./images/project2.jpg&#34;&gt;
+              Project 2
+          &lt;/div&gt;
+         &lt;div class=&#34;product&#34;&gt;
+              &lt;img src=&#34;./images/project3.jpg&#34;&gt;
+              Project 3
+         &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;row&#34;&gt;
+        &lt;div class=&#34;product&#34;&gt;
+              &lt;img src=&#34;./images/project4.jpg&#34;&gt;
+              Project 4
+         &lt;/div&gt;
+         &lt;div class=&#34;product&#34;&gt;
+              &lt;img src=&#34;./images/project5.jpg&#34;&gt;
+              Project 5
+        &lt;/div&gt;
+         &lt;div class=&#34;product&#34;&gt;
+              &lt;img src=&#34;./images/project6.jpg&#34;&gt;
+              Project 6
+         &lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 is-upgraded>styles.css</h3>
+<pre><code language="language-css" class="language-css">body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+    color:  rgb(45, 65, 45);
+  }
+
+.container {
+    max-width: 800px;
+    margin: auto;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  .product {
+    width: 200px;
+    height: 200px;
+    box-sizing: border-box;
+    position: relative;
+    cursor: pointer;
+    padding: 15px;
+  }
+  .product img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .product:hover img {
+    filter: blur(3px) saturate(0.5);
+    animation: bounce 0.5s;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+  }
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Week 6: Add an animated menu and an image gallery to your web page" duration="45">
+        <p>Consider the web page that you created in previous lab sessions (using divs).</p>
+<p>Example:</p>
+<p class="image-container"><img alt="A research web page built with divs: a dotted-border header reading Our Research Projects, two columns for Multi-Agent Systems and Machine Learning each with an image and a list of completed projects, a grey right-hand menu with Home Page, About Us, Our Services and Contact us, and a dark blue footer reading Research @ UEL" src="img/9705ee049af6e1ad.jpeg"></p>
+<h3 is-upgraded>Your task</h3>
+<p>Modify the webpage by adding appropriate <strong>animated menu elements</strong> and <strong>an image gallery</strong>.</p>
+<p>The animated menu (starter folders <code>part 2</code> and <code>part 3</code>) and the project gallery (<code>part 4</code>) from the previous steps show how these can be built.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="2">
+        <h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>Using CSS transitions (<code>transition</code>, <code>transition-duration</code>, <code>transition-delay</code>, <code>transition-timing-function</code>) to change elements from one state to another on hover</li>
+<li>Creating a simple animated menu and updating it to increase the font weight and icon size on hover</li>
+<li>Creating a project gallery with blur and bounce effects using <code>filter</code>, <code>animation</code> and <code>@keyframes</code></li>
+<li>Adding animated menu elements and an image gallery to your own web page</li>
+</ul>
+<p>Submit evidence of this lab as instructed by your tutor.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

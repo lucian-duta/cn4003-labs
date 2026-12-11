@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-11T09:22:43Z",
+  "id": "cn4003-week-02-lab",
+  "duration": 94,
+  "title": "CN4003 Week 2 Lab: Lab Activity and Submission",
+  "authors": "CN4003 teaching team",
+  "summary": "Edit the lecture demo page (Myfirstpage.html and textstyle.CSS) to change its title, content, formatting, image, background and styles, then submit it.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-02-lab"
+}

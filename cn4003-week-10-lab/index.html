@@ -1,0 +1,723 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 10 Lab: Using GitHub Copilot as a Coding Assistant</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-10-lab"
+                  title="CN4003 Week 10 Lab: Using GitHub Copilot as a Coding Assistant"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>In this lab activity, we will use GitHub Copilot as our AI Coding Assistant, to extend and refine some of the features of our website (which we created in Labs 7, 8 and 9).</p>
+<p>This lab builds upon the previous website code that you implemented in the previous labs, and introduces the use of GitHub Copilot on the existing website that you created in the previous labs.</p>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>Understand the concept of AI agents and AI-assisted code development</li>
+<li>Explore the integration of AI coding agents in Integrated Development Environments</li>
+<li>Understand the best practices and limitations when using AI coding agents</li>
+<li>Use and apply AI coding agents in an existing web development project</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>Visual Studio Code</li>
+<li>A GitHub account (you will register for one in step 2 if you do not have one)</li>
+<li>A web browser</li>
+<li>The website folder that you implemented in Lab Activities 7, 8 and 9</li>
+</ul>
+<h3 is-upgraded>How this lab works</h3>
+<p>In most steps you type a <strong>prompt</strong> into the GitHub Copilot chat window. Each prompt is shown in a grey box under a sub-step whose heading starts with &#34;Prompt:&#34;; type (or copy) it exactly.</p>
+<p>The code shown after each prompt, under the heading <strong>Example of what Copilot may produce</strong>, is not something you type: it shows what Copilot may generate (the lab shows it &#34;as follows (or similar)&#34;). Copilot&#39;s output can differ each time, so always review what it generates.</p>
+<p>If your code is different from the example, that is expected. Study the code that has been generated to understand the functionality and the accuracy of the generated code. If you see any code that is not applicable, delete or amend it, then preview the page and check that it does what the prompt asked.</p>
+<aside class="warning"><p>There are no starter files for this lab. You need your own website folder from Lab Activities 7, 8 and 9.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Set up GitHub Copilot in Visual Studio Code" duration="5">
+        <h3 is-upgraded>1.1 Sign in to use AI features</h3>
+<p>Open Visual Studio Code and click on <strong>Sign in to use AI features</strong> (this option is found on the bottom-right of the VS Code window).</p>
+<p class="image-container"><img alt="Visual Studio Code Welcome page with no folder open. At the bottom-right, an Inline Suggestions pop-up shows the blue Sign in to use AI Features button above the status bar" src="img/e177611c487fdb93.png"></p>
+<h3 is-upgraded>1.2 Sign in to GitHub</h3>
+<p>Sign in to GitHub. If you do not have an existing GitHub account, please register for one. This will open an external window. After signing in, return to the Visual Studio Code IDE.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Open your website folder and choose the Copilot options" duration="4">
+        <p>Open the existing folder with the code that you had implemented in Lab Activities 7, 8, 9.</p>
+<h3 is-upgraded>2.1 Open the folder in Visual Studio Code</h3>
+<p>The folder structure looks as follows (or similar):</p>
+<p class="image-container"><img alt="Visual Studio Code Explorer showing the folder WEEK7-LAB containing an images folder, contact.html, index.html, project1.html and styles.css" src="img/883278593be26f8f.png"></p>
+<h3 is-upgraded>2.2 Choose the Inline Suggestions options</h3>
+<p>Click on the Copilot icon <img alt="Copilot icon" src="img/a017a2189d52787f.png"> (in the status bar at the bottom-right of the window) to access the <strong>Inline Suggestions.</strong> Select the options as shown in the figure below:</p>
+<p class="image-container"><img alt="Copilot Free Usage menu opened from the Copilot icon in the status bar. Under Inline Suggestions, All files is unticked, HTML is ticked and Next edit suggestions is ticked; Eagerness is set to Auto" src="img/894f6eb7e3626693.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create the services.html page" duration="8">
+        <h3 is-upgraded>3.1 Create the file</h3>
+<p>In the Visual Studio Code project folder, click on the <strong>+</strong> icon (New File... <img alt="New File icon: a page with a plus sign" src="img/c2e1b8f0f65d3f8c.png">) to add a new file, named <strong>services.html</strong></p>
+<p class="image-container"><img alt="Explorer title bar with the mouse over the New File icon next to the folder name, showing the tooltip New File…" src="img/e487034abc9503d7.png"></p>
+<h3 is-upgraded>3.2 Add the HTML code</h3>
+<p>Add the following html code to the services.html file.</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+    &lt;meta charset=&#34;UTF-8&#34;&gt;
+    &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1.0&#34;&gt;
+    &lt;title&gt;Services&lt;/title&gt;
+    &lt;link rel=&#34;stylesheet&#34; href=&#34;styles.css&#34;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;nav class=&#34;top-menu&#34;&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&#34;index.html&#34;&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;about.html&#34;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;research.html&#34;&gt;Our Research&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;services.html&#34;&gt;Services&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;contact.html&#34;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;Multi Agent Systems Group&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;main&#34;&gt;
+        &lt;img src=&#34;./images/main.jpg&#34; alt=&#34;Main Image&#34; width=&#34;100%&#34; height=&#34;400px&#34;&gt;
+    &lt;/div&gt;
+
+
+    &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;OUR SERVICES&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;centerContent&#34;&gt;
+
+
+
+   &lt;/div&gt; &lt;!--end of centerContent--&gt;
+
+   &lt;!--footer--&gt;
+   &lt;div class=&#34;footer&#34;&gt;
+     Copyrights reserved: Multi-Agent Systems Group
+   &lt;/div&gt;
+   &lt;!--end of footer--&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 is-upgraded>3.3 Preview the page</h3>
+<p>Preview the services.html file in the web browser.</p>
+<p class="image-container"><img alt="services.html in the browser: a top menu (Home, About Us, Our Research, Services, Contact Us), the heading Multi Agent Systems Group, a wide banner image, the heading OUR SERVICES above an empty grey content box, and the copyright footer" src="img/ce433ae31fd4310.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a registration form with Copilot" duration="12">
+        <p>In this step, we will create a new form in the <strong>services.html</strong> file. You will note that there is a <code>&lt;div&gt;</code> which has a style called &#34;centerContent&#34; as follows:</p>
+<pre><code language="language-html" class="language-html">&lt;div class=&#34;centerContent&#34;&gt;
+
+
+
+
+&lt;/div&gt; &lt;!--end of centerContent--&gt;
+</code></pre>
+<p>We will add the form inside this <code>&lt;div&gt;</code>. This form will allow users to enter their details and their preferences for certain services.</p>
+<h3 is-upgraded>4.1 The Copilot chat window</h3>
+<p>On the bottom right of the Visual Studio Code window, you will note the following (highlighted in green):</p>
+<p class="image-container"><img alt="Visual Studio Code with services.html open and the Chat panel on the right. A green box highlights the chat input at the bottom-right: the services.html context chip, the Describe what to build box, and the Auto model picker" src="img/9729500edd140b02.png"></p>
+<p class="image-container"><img alt="Close-up of the chat input: a Tip about the Plan agent, the services.html context chip, the Describe what to build box, and below it the + button, agent icon, Auto model picker and the arrow-up send button" src="img/2fc422643608e781.png"></p>
+<ul>
+<li>The context has been specified as services.html, which implies the code changes will be applicable to this file.</li>
+<li>You can click on <strong>Auto</strong> to select different AI models such as Claude, GPT-5 etc. At the moment, you can leave this setting to <strong>Auto</strong>.</li>
+</ul>
+<p>Keep <strong>services.html</strong> open in the editor while you work through this lab, so that the context stays set to services.html.</p>
+<h3 is-upgraded>4.2 Prompt: create the registration form</h3>
+<p>In the window &#34;Describe what to build&#34; (the chat box shown in 4.1), add the <strong>following prompt</strong> and <strong>click on the arrow-up button </strong><img alt="Arrow-up send button" src="img/1a5efe9f6fe6f264.png">:</p>
+<pre>In the div centerContent create a registration form with the name regForm. The form will include textfields to input the name, surname, email address, password and a submit button
+</pre>
+<h3 is-upgraded>4.3 Review the proposed code</h3>
+<p>You will note the following in the Visual Studio Code window:</p>
+<p class="image-container"><img alt="Copilot’s proposed form code in services.html highlighted in green, with Keep and Undo buttons above it; the Chat panel summarises that a registration form named regForm was added inside the centerContent div" src="img/955f51b579f61494.jpg"></p>
+<ul>
+<li>Any code that is being proposed will be highlighted in green and any lines that are likely to be removed, will be highlighted in red.</li>
+<li>You can select the <strong>Keep</strong> option <img alt="Keep and Undo buttons" src="img/69ad65a5a40e4810.png"> to add the new generated code or the <strong>Undo</strong> option to undo the change.</li>
+</ul>
+<h3 is-upgraded>4.4 Preview the form</h3>
+<p>Preview the <strong>services.html</strong> file in the web browser. You will see the following form:</p>
+<p class="image-container"><img alt="The OUR SERVICES box now contains a form with Name, Surname, Email Address and Password labels, each followed on the same line by a text box, and a Submit button" src="img/7a6bc7ca293d40a6.jpg"></p>
+<h3 is-upgraded>4.5 Put each input on a new line</h3>
+<p>This sub-step has no prompt: you edit services.html yourself.</p>
+<p>We will now adjust the text field inputs, so that they all appear on a new line. Add <code>&lt;br&gt;</code> tags at the end of the Name, Surname, Email Address and Password labels so that they appear as follows:</p>
+<p class="image-container"><img alt="The form with each label (Name, Surname, Email Address, Password) on its own line and its text box underneath, followed by the Submit button" src="img/8f324d07f3ac7f67.jpg"></p>
+<h4 is-upgraded>Example code for the form</h4>
+<p>The code for the form will look as follows (or similar):</p>
+<pre><code language="language-html" class="language-html">        &lt;form id=&#34;regForm&#34; onsubmit=&#34;return validateForm()&#34;&gt;
+            &lt;label for=&#34;name&#34;&gt;Name:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;name&#34; name=&#34;name&#34;&gt;
+            &lt;span id=&#34;nameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;surname&#34;&gt;Surname:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;surname&#34; name=&#34;surname&#34;&gt;
+            &lt;span id=&#34;surnameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;email&#34;&gt;Email Address:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;email&#34; id=&#34;email&#34; name=&#34;email&#34;&gt;
+            &lt;span id=&#34;emailError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;password&#34;&gt;Password:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;password&#34; id=&#34;password&#34; name=&#34;password&#34;&gt;
+            &lt;span id=&#34;passwordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+
+            &lt;input type=&#34;submit&#34; value=&#34;Submit&#34;&gt;
+        &lt;/form&gt;
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add JavaScript validation to the form" duration="12">
+        <p>We will now add a JavaScript function to validate the inputs in the form.</p>
+<h3 is-upgraded>5.1 Prompt: validate the fields</h3>
+<p>In the window &#34;Describe what to build&#34;, add the <strong>following prompt</strong> and <strong>click on the arrow-up button </strong><img alt="Arrow-up send button" src="img/1a5efe9f6fe6f264.png">:</p>
+<pre>in the &lt;head&gt; create a JavaScript function to validate whether the name, surname, email address and password fields have been filled in. If any of the inputs are missing, display an error message next to the corresponding field
+</pre>
+<h3 is-upgraded>5.2 Review and keep the generated code</h3>
+<p>You will note the following in Visual Studio Code:</p>
+<ul>
+<li>The code for the form will be highlighted. Lines highlighted in green are proposed to be added and lines highlighted in red will be removed.</li>
+<li>JavaScript code for validating the form has been included in the <code>&lt;head&gt;</code> section of the services.html file</li>
+<li>Select the <strong>Keep</strong> option to accept the generated code for the form and for the JavaScript functionality</li>
+<li>Study the code that has been generated to understand the functionality and the accuracy of the generated code. If you see any code that is not applicable, please delete/amend accordingly.</li>
+</ul>
+<p class="image-container"><img alt="Copilot’s proposed changes in the head of services.html: a new script element with a validateForm function highlighted in green, with Keep and Undo buttons; the Chat panel explains the validation function" src="img/4f46bce2aef573d0.png"></p>
+<p class="image-container"><img alt="Copilot’s proposed changes to the form: the old form tag and inputs with the required attribute highlighted in red for removal, and the new form tag with id regForm and onsubmit return validateForm(), inputs and error spans highlighted in green" src="img/6eb609570e01335a.jpg"></p>
+<h4 is-upgraded>Example of what Copilot may produce</h4>
+<p>The JavaScript code in the <code>&lt;head&gt;</code> section will look as follows (or similar). This is an example of what Copilot may produce:</p>
+<pre><code language="language-html" class="language-html">    &lt;script&gt;
+        function validateForm() {
+            let isValid = true;
+
+            // Clear previous errors
+            document.getElementById(&#39;nameError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;surnameError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;emailError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;passwordError&#39;).innerHTML = &#39;&#39;;
+
+            // Check name
+            const name = document.getElementById(&#39;name&#39;).value.trim();
+            if (name === &#39;&#39;) {
+                document.getElementById(&#39;nameError&#39;).innerHTML = &#39;Name is required&#39;;
+                isValid = false;
+            }
+
+            // Check surname
+            const surname = document.getElementById(&#39;surname&#39;).value.trim();
+            if (surname === &#39;&#39;) {
+                document.getElementById(&#39;surnameError&#39;).innerHTML = &#39;Surname is required&#39;;
+                isValid = false;
+            }
+
+            // Check email
+            const email = document.getElementById(&#39;email&#39;).value.trim();
+            if (email === &#39;&#39;) {
+                document.getElementById(&#39;emailError&#39;).innerHTML = &#39;Email address is required&#39;;
+                isValid = false;
+            }
+
+            // Check password
+            const password = document.getElementById(&#39;password&#39;).value.trim();
+            if (password === &#39;&#39;) {
+                document.getElementById(&#39;passwordError&#39;).innerHTML = &#39;Password is required&#39;;
+                isValid = false;
+            }
+
+
+
+            return isValid;
+        }
+    &lt;/script&gt;
+</code></pre>
+<h3 is-upgraded>5.3 Test the validation</h3>
+<p>Preview the services.html page in the web browser. Click on the <strong>Submit</strong> button. You will be able to see appropriate warning messages as follows:</p>
+<p class="image-container"><img alt="The empty form after clicking Submit, with red messages next to each field: Name is required, Surname is required, Email address is required, Password is required" src="img/371e7ef47ea00dab.jpg"></p>
+<ul>
+<li>Fill in the different fields Name, Surname, Email Address, Password and click on Submit. The warning messages will now be cleared.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a confirm password field" duration="10">
+        <p>In this step, we will add a new password field, for confirming the password entered by the user.</p>
+<h3 is-upgraded>6.1 Prompt: confirm the password</h3>
+<p>In the window &#34;Describe what to build&#34;, add the <strong>following prompt</strong> and <strong>click on the arrow-up button </strong><img alt="Arrow-up send button" src="img/1a5efe9f6fe6f264.png">:</p>
+<pre>Add a new password field for the user to re-enter and confirm the password input. Update the javascript code to check whether the passwords in both password fields match. If they do not match, display a message in red next to the confirm password field.
+</pre>
+<h3 is-upgraded>6.2 Keep and review the code</h3>
+<p>The new proposed code will be highlighted. Press the <strong>Keep</strong> button to accept the new code. Please review the code and amend if necessary.</p>
+<h4 is-upgraded>Example of what Copilot may produce</h4>
+<p>The code for the form will now be updated as follows (or similar):</p>
+<pre><code language="language-html" class="language-html">        &lt;form id=&#34;regForm&#34; onsubmit=&#34;return validateForm()&#34;&gt;
+            &lt;label for=&#34;name&#34;&gt;Name:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;name&#34; name=&#34;name&#34;&gt;
+            &lt;span id=&#34;nameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;surname&#34;&gt;Surname:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;surname&#34; name=&#34;surname&#34;&gt;
+            &lt;span id=&#34;surnameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;email&#34;&gt;Email Address:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;email&#34; id=&#34;email&#34; name=&#34;email&#34;&gt;
+            &lt;span id=&#34;emailError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;password&#34;&gt;Password:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;password&#34; id=&#34;password&#34; name=&#34;password&#34;&gt;
+            &lt;span id=&#34;passwordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;confirmPassword&#34;&gt;Confirm Password:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;password&#34; id=&#34;confirmPassword&#34; name=&#34;confirmPassword&#34;&gt;
+            &lt;span id=&#34;confirmPasswordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;input type=&#34;submit&#34; value=&#34;Submit&#34;&gt;
+        &lt;/form&gt;
+</code></pre>
+<p>The JavaScript form in the <code>&lt;head&gt;</code> section will now be updated as follows (or similar):</p>
+<pre><code language="language-html" class="language-html">    &lt;script&gt;
+        function validateForm() {
+            let isValid = true;
+
+            // Clear previous errors
+            document.getElementById(&#39;nameError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;surnameError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;emailError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;passwordError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;confirmPasswordError&#39;).innerHTML = &#39;&#39;;
+
+            // Check name
+            const name = document.getElementById(&#39;name&#39;).value.trim();
+            if (name === &#39;&#39;) {
+                document.getElementById(&#39;nameError&#39;).innerHTML = &#39;Name is required&#39;;
+                isValid = false;
+            }
+
+            // Check surname
+            const surname = document.getElementById(&#39;surname&#39;).value.trim();
+            if (surname === &#39;&#39;) {
+                document.getElementById(&#39;surnameError&#39;).innerHTML = &#39;Surname is required&#39;;
+                isValid = false;
+            }
+
+            // Check email
+            const email = document.getElementById(&#39;email&#39;).value.trim();
+            if (email === &#39;&#39;) {
+                document.getElementById(&#39;emailError&#39;).innerHTML = &#39;Email address is required&#39;;
+                isValid = false;
+            }
+
+            // Check password
+            const password = document.getElementById(&#39;password&#39;).value.trim();
+            if (password === &#39;&#39;) {
+                document.getElementById(&#39;passwordError&#39;).innerHTML = &#39;Password is required&#39;;
+                isValid = false;
+            }
+
+            // Check confirm password
+            const confirmPassword = document.getElementById(&#39;confirmPassword&#39;).value.trim();
+            if (confirmPassword === &#39;&#39;) {
+                document.getElementById(&#39;confirmPasswordError&#39;).innerHTML = &#39;Confirm password is required&#39;;
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                document.getElementById(&#39;confirmPasswordError&#39;).innerHTML = &#39;Passwords do not match&#39;;
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    &lt;/script&gt;
+</code></pre>
+<h3 is-upgraded>6.3 Test the form</h3>
+<p>Preview the code in the web browser. Click on the Submit button to check the JavaScript functionality. Also check the Confirm Password feature.</p>
+<p class="image-container"><img alt="The form with empty Name, Surname and Email Address fields showing red required messages, a password entered, and a different password in Confirm Password with the red message Passwords do not match" src="img/75f8856f8f2ba954.jpg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a confirmation message" duration="12">
+        <p>We will display a message to confirm if all the fields have been correctly entered by the user.</p>
+<h3 is-upgraded>7.1 Prompt: show a success message</h3>
+<p>In the window &#34;Describe what to build&#34;, add the <strong>following prompt</strong> and <strong>click on the arrow-up button </strong><img alt="Arrow-up send button" src="img/1a5efe9f6fe6f264.png">:</p>
+<pre>If all the fields in the form have been correctly entered and validated, display a message in navy blue above the name field to inform the user that the Registration is successful.
+</pre>
+<h3 is-upgraded>7.2 Keep and review the code</h3>
+<p>The new proposed code will be highlighted. Press the <strong>Keep</strong> button to accept the new code. Please review the code and amend if necessary.</p>
+<h4 is-upgraded>Example of what Copilot may produce</h4>
+<p>The code for the form will be updated as follows:</p>
+<pre><code language="language-html" class="language-html">        &lt;form id=&#34;regForm&#34; onsubmit=&#34;return validateForm()&#34;&gt;
+            &lt;div id=&#34;successMessage&#34;&gt;&lt;/div&gt;&lt;br&gt;
+            &lt;label for=&#34;name&#34;&gt;Name:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;name&#34; name=&#34;name&#34;&gt;
+            &lt;span id=&#34;nameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;surname&#34;&gt;Surname:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;surname&#34; name=&#34;surname&#34;&gt;
+            &lt;span id=&#34;surnameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;email&#34;&gt;Email Address:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;email&#34; id=&#34;email&#34; name=&#34;email&#34;&gt;
+            &lt;span id=&#34;emailError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;password&#34;&gt;Password:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;password&#34; id=&#34;password&#34; name=&#34;password&#34;&gt;
+            &lt;span id=&#34;passwordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;confirmPassword&#34;&gt;Confirm Password:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;password&#34; id=&#34;confirmPassword&#34; name=&#34;confirmPassword&#34;&gt;
+            &lt;span id=&#34;confirmPasswordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;input type=&#34;submit&#34; value=&#34;Submit&#34;&gt;
+        &lt;/form&gt;
+</code></pre>
+<p>The JavaScript code will be updated as follows (or similar):</p>
+<pre><code language="language-html" class="language-html">    &lt;script&gt;
+        function validateForm() {
+            var name = document.forms[&#34;regForm&#34;][&#34;name&#34;].value;
+            var surname = document.forms[&#34;regForm&#34;][&#34;surname&#34;].value;
+            var email = document.forms[&#34;regForm&#34;][&#34;email&#34;].value;
+            var password = document.forms[&#34;regForm&#34;][&#34;password&#34;].value;
+            var confirmPassword = document.forms[&#34;regForm&#34;][&#34;confirmPassword&#34;].value;
+            var isValid = true;
+
+            // Clear all error messages and success message
+            document.getElementById(&#39;successMessage&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;nameError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;surnameError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;emailError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;passwordError&#39;).innerHTML = &#39;&#39;;
+            document.getElementById(&#39;confirmPasswordError&#39;).innerHTML = &#39;&#39;;
+
+            // Validate Name
+            if (name === &#39;&#39; || name.trim() === &#39;&#39;) {
+                document.getElementById(&#39;nameError&#39;).innerHTML = &#39;Please enter your name&#39;;
+                document.getElementById(&#39;nameError&#39;).style.color = &#39;red&#39;;
+                isValid = false;
+            }
+
+            // Validate Surname
+            if (surname === &#39;&#39; || surname.trim() === &#39;&#39;) {
+                document.getElementById(&#39;surnameError&#39;).innerHTML = &#39;Please enter your surname&#39;;
+                document.getElementById(&#39;surnameError&#39;).style.color = &#39;red&#39;;
+                isValid = false;
+            }
+
+            // Validate Email
+            if (email === &#39;&#39; || email.trim() === &#39;&#39;) {
+                document.getElementById(&#39;emailError&#39;).innerHTML = &#39;Please enter your email address&#39;;
+                document.getElementById(&#39;emailError&#39;).style.color = &#39;red&#39;;
+                isValid = false;
+            } else {
+                var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!regex.test(email)) {
+                    document.getElementById(&#39;emailError&#39;).innerHTML = &#39;Email format is invalid&#39;;
+                    document.getElementById(&#39;emailError&#39;).style.color = &#39;red&#39;;
+                    isValid = false;
+                }
+            }
+
+            // Validate Password
+            if (password === &#39;&#39; || password.trim() === &#39;&#39;) {
+                document.getElementById(&#39;passwordError&#39;).innerHTML = &#39;Please enter a password&#39;;
+                document.getElementById(&#39;passwordError&#39;).style.color = &#39;red&#39;;
+                isValid = false;
+            }
+
+            // Validate Confirm Password
+            if (confirmPassword === &#39;&#39; || confirmPassword.trim() === &#39;&#39;) {
+                document.getElementById(&#39;confirmPasswordError&#39;).innerHTML = &#39;Please confirm your password&#39;;
+                document.getElementById(&#39;confirmPasswordError&#39;).style.color = &#39;red&#39;;
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                document.getElementById(&#39;confirmPasswordError&#39;).innerHTML = &#39;Passwords do not match&#39;;
+                document.getElementById(&#39;confirmPasswordError&#39;).style.color = &#39;red&#39;;
+                isValid = false;
+            }
+
+            if (isValid) {
+                document.getElementById(&#39;successMessage&#39;).innerHTML = &#39;Registration is successful&#39;;
+                document.getElementById(&#39;successMessage&#39;).style.color = &#39;navy&#39;;
+            }
+
+            return false; // Prevent form submission
+        }
+    &lt;/script&gt;
+</code></pre>
+<h3 is-upgraded>7.3 Test the success message</h3>
+<p>Preview the services.html in the web browser. Enter all the fields correctly to see the appropriate message.</p>
+<p class="image-container"><img alt="The form filled in with Name docklands, Surname UEL, Email Address docklands@uel.ac.uk and matching passwords, with the navy blue message Registration is successful above the Name field" src="img/ac431eca512a09e7.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add checkboxes to the form" duration="10">
+        <p>In this section, we will add some checkboxes to confirm the services which the users would like to opt for.</p>
+<h3 is-upgraded>8.1 Prompt: add a checkbox group</h3>
+<p>In the window &#34;Describe what to build&#34;, add the <strong>following prompt</strong> and <strong>click on the arrow-up button </strong><img alt="Arrow-up send button" src="img/1a5efe9f6fe6f264.png">:</p>
+<pre>After the confirm password field, add a checkbox group called Services requested. This checkbox group has 3 checkboxes on separate lines named Subscription to our mailing list, Signing up to our forums, Registering for future conferences. User should be able to select one or more checkboxes or none of the checkboxes.
+</pre>
+<h3 is-upgraded>8.2 Keep and review the code</h3>
+<p>The new proposed code will be highlighted. Press the <strong>Keep</strong> button to accept the new code. Please review the code and amend if necessary.</p>
+<h4 is-upgraded>Example of what Copilot may produce</h4>
+<p>The updated code for the form will look as follows (or similar):</p>
+<pre><code language="language-html" class="language-html">        &lt;form id=&#34;regForm&#34; onsubmit=&#34;return validateForm()&#34;&gt;
+            &lt;div id=&#34;successMessage&#34;&gt;&lt;/div&gt;&lt;br&gt;
+            &lt;label for=&#34;name&#34;&gt;Name:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;name&#34; name=&#34;name&#34;&gt;
+            &lt;span id=&#34;nameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;surname&#34;&gt;Surname:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;text&#34; id=&#34;surname&#34; name=&#34;surname&#34;&gt;
+            &lt;span id=&#34;surnameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;email&#34;&gt;Email Address:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;email&#34; id=&#34;email&#34; name=&#34;email&#34;&gt;
+            &lt;span id=&#34;emailError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;password&#34;&gt;Password:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;password&#34; id=&#34;password&#34; name=&#34;password&#34;&gt;
+            &lt;span id=&#34;passwordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;label for=&#34;confirmPassword&#34;&gt;Confirm Password:&lt;/label&gt;&lt;br&gt;
+            &lt;input type=&#34;password&#34; id=&#34;confirmPassword&#34; name=&#34;confirmPassword&#34;&gt;
+            &lt;span id=&#34;confirmPasswordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+            &lt;fieldset&gt;
+                &lt;legend&gt;Services requested&lt;/legend&gt;
+                &lt;label&gt;&lt;input type=&#34;checkbox&#34; name=&#34;services&#34; value=&#34;mailing&#34;&gt; Subscription to our mailing list&lt;/label&gt;&lt;br&gt;
+                &lt;label&gt;&lt;input type=&#34;checkbox&#34; name=&#34;services&#34; value=&#34;forums&#34;&gt; Signing up to our forums&lt;/label&gt;&lt;br&gt;
+                &lt;label&gt;&lt;input type=&#34;checkbox&#34; name=&#34;services&#34; value=&#34;conferences&#34;&gt; Registering for future conferences&lt;/label&gt;&lt;br&gt;
+            &lt;/fieldset&gt;&lt;br&gt;
+
+            &lt;input type=&#34;submit&#34; value=&#34;Submit&#34;&gt;
+        &lt;/form&gt;
+</code></pre>
+<h3 is-upgraded>8.3 Preview the form</h3>
+<p>Preview the services.html file in the web browser.</p>
+<p class="image-container"><img alt="The form with the five text fields followed by a bordered group titled Services requested containing three unticked checkboxes: Subscription to our mailing list, Signing up to our forums, Registering for future conferences; then the Submit button" src="img/24c9cfbdad5e5c9d.jpg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Group the fields into User Details and Preferences" duration="10">
+        <p>In this section, we will add a label to group the Name, Surname, Email and Passwords fields together.</p>
+<h3 is-upgraded>9.1 Prompt: group the fields</h3>
+<p>In the window &#34;Describe what to build&#34;, add the <strong>following prompt</strong> and <strong>click on the arrow-up button </strong><img alt="Arrow-up send button" src="img/1a5efe9f6fe6f264.png">:</p>
+<pre>Group the name, surname, email and passwords fields under a label called User Details. And group the services checkbox under a label called Preferences
+</pre>
+<h3 is-upgraded>9.2 Keep and review the code</h3>
+<p>The new proposed code will be highlighted. Press the <strong>Keep</strong> button to accept the new code. Please review the code and amend if necessary.</p>
+<h4 is-upgraded>Example of what Copilot may produce</h4>
+<p>The updated code for the form will look as follows (or similar):</p>
+<pre><code language="language-html" class="language-html">        &lt;form id=&#34;regForm&#34; onsubmit=&#34;return validateForm()&#34;&gt;
+            &lt;div id=&#34;successMessage&#34;&gt;&lt;/div&gt;&lt;br&gt;
+
+            &lt;fieldset&gt;
+                &lt;legend&gt;User Details&lt;/legend&gt;
+                &lt;label for=&#34;name&#34;&gt;Name:&lt;/label&gt;&lt;br&gt;
+                &lt;input type=&#34;text&#34; id=&#34;name&#34; name=&#34;name&#34;&gt;
+                &lt;span id=&#34;nameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+                &lt;label for=&#34;surname&#34;&gt;Surname:&lt;/label&gt;&lt;br&gt;
+                &lt;input type=&#34;text&#34; id=&#34;surname&#34; name=&#34;surname&#34;&gt;
+                &lt;span id=&#34;surnameError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+                &lt;label for=&#34;email&#34;&gt;Email Address:&lt;/label&gt;&lt;br&gt;
+                &lt;input type=&#34;email&#34; id=&#34;email&#34; name=&#34;email&#34;&gt;
+                &lt;span id=&#34;emailError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+                &lt;label for=&#34;password&#34;&gt;Password:&lt;/label&gt;&lt;br&gt;
+                &lt;input type=&#34;password&#34; id=&#34;password&#34; name=&#34;password&#34;&gt;
+                &lt;span id=&#34;passwordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+
+                &lt;label for=&#34;confirmPassword&#34;&gt;Confirm Password:&lt;/label&gt;&lt;br&gt;
+                &lt;input type=&#34;password&#34; id=&#34;confirmPassword&#34; name=&#34;confirmPassword&#34;&gt;
+                &lt;span id=&#34;confirmPasswordError&#34; style=&#34;color: red;&#34;&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+            &lt;/fieldset&gt;
+
+            &lt;fieldset&gt;
+                &lt;legend&gt;Preferences&lt;/legend&gt;
+                &lt;label&gt;&lt;input type=&#34;checkbox&#34; name=&#34;services&#34; value=&#34;mailing&#34;&gt; Subscription to our mailing list&lt;/label&gt;&lt;br&gt;
+                &lt;label&gt;&lt;input type=&#34;checkbox&#34; name=&#34;services&#34; value=&#34;forums&#34;&gt; Signing up to our forums&lt;/label&gt;&lt;br&gt;
+                &lt;label&gt;&lt;input type=&#34;checkbox&#34; name=&#34;services&#34; value=&#34;conferences&#34;&gt; Registering for future conferences&lt;/label&gt;&lt;br&gt;
+            &lt;/fieldset&gt;&lt;br&gt;
+
+            &lt;input type=&#34;submit&#34; value=&#34;Submit&#34;&gt;
+        &lt;/form&gt;
+</code></pre>
+<h3 is-upgraded>9.3 Preview the form</h3>
+<p>Preview the services.html file in the web browser:</p>
+<p class="image-container"><img alt="The form with two bordered groups: User Details containing Name, Surname, Email Address, Password and Confirm Password fields, and Preferences containing the three service checkboxes; the Submit button is below" src="img/4f28b64161cc4437.png"></p>
+<h3 is-upgraded>9.4 Check the validation</h3>
+<p>Fill in the form with relevant details to ensure that the validation is working correctly.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="1">
+        <h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>Setting up GitHub Copilot in Visual Studio Code and signing in to GitHub</li>
+<li>Adding a new services.html page to the website from Labs 7, 8 and 9</li>
+<li>Using prompts in the Copilot chat window (&#34;Describe what to build&#34;) to generate a registration form, JavaScript validation, a confirm password field, a success message, a checkbox group and fieldset groupings</li>
+<li>Reviewing Copilot&#39;s proposed changes and choosing <strong>Keep</strong> or <strong>Undo</strong></li>
+<li>Testing the generated code in the web browser</li>
+</ul>
+<aside class="special"><p>Always study the code that Copilot generates to understand its functionality and accuracy. If you see any code that is not applicable, delete or amend it.</p>
+</aside>
+<h3 is-upgraded>What to hand in</h3>
+<p>Submit evidence of this lab as instructed by your tutor.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

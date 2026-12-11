@@ -1,0 +1,301 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 11 Lab: Using Custom Agents in Visual Studio Code</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-11-lab"
+                  title="CN4003 Week 11 Lab: Using Custom Agents in Visual Studio Code"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="2">
+        <p>This lab activity is based on the lab work that you had completed in the previous week (week 10). In this lab activity, you will create a Custom Agent that will conduct a Code Review for the code files in your web project.</p>
+<p>Visual Studio Code includes built-in agents which can be accessed using the Agent Chat interface. However, different tasks require different capabilities, and custom agents can be created for specific tasks, e.g. a Code review agent. Custom Agents are defined in a markdown file called <code>.agent.md</code>. This file is stored in a sub-folder called <code>.github/agents</code>.</p>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>Use two different techniques for testing your website</li>
+<li>Use an appropriate validator for your website</li>
+<li>Create custom agents for reviewing your code</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>Visual Studio Code with GitHub Copilot set up and signed in (from the week 10 lab)</li>
+<li>The website folder that you worked on in week 10 (or any of the previous weeks 9, 8, 7)</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll do</h3>
+<ol type="1">
+<li>Open your project folder.</li>
+<li>Create a custom agent file called CodeReviewer.agent.md.</li>
+<li>Edit the CodeReviewer agent file.</li>
+<li>Use the CodeReviewer agent to review your index.html file.</li>
+</ol>
+<p>The step &#34;Optional: testing your website (from the lecture)&#34; is background reading from the week 11 lecture.</p>
+<aside class="warning"><p>There are no starter files for this lab. You need your own website folder from the previous labs.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Open your project folder" duration="2">
+        <p>Open the folder with the code that you worked on in week 10 (or any of the previous weeks 9, 8, 7).</p>
+<p class="image-container"><img alt="Visual Studio Code Explorer showing the folder WEEK7-LAB-MAIN containing an images folder, contact.html, index.html, project1.html, services.html and styles.css" src="img/d6cbe85dbacae093.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create a custom agent file" duration="5">
+        <p>The agent chat interface is the Chat panel you used in week 10, with the &#34;Describe what to build&#34; box.</p>
+<p>In the agent chat interface, click on the Agent icon <img alt="Agent icon: two angle brackets with a slash between them" src="img/a16acf8b81f22fa6.png">.</p>
+<p class="image-container"><img alt="Chat input at the bottom of the Chat panel with the caption Click on the Agent Icon and an arrow pointing to the agent icon, between the + button and the Auto model picker, below the Describe what to build box" src="img/a968e59a4d95421f.png"></p>
+<p>2.1 Click <strong>Configure Custom Agents</strong></p>
+<p>2.2 At the top of the Visual Studio Code window, Select <strong>Create new custom agent</strong></p>
+<p>2.3 Select a location to create the agent file e.g. <strong>github\agents</strong></p>
+<p>2.4 Enter the name for the agent file e.g. <strong>CodeReviewer</strong></p>
+<p>A new markdown file called <strong>CodeReviewer.agent.md</strong> is created in the folder <strong>github\agents</strong>:</p>
+<p class="image-container"><img alt="Visual Studio Code with CodeReviewer.agent.md open. A green box highlights the Explorer, where the new file sits in the .github\\agents folder. The file contains the default template: name CodeReviewer, a description, an argument-hint, a commented-out tools line and placeholder instructions" src="img/e1f76799edcadf03.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Edit the CodeReviewer agent file" duration="5">
+        <p>Edit the CodeReviewer.agent.md file as follows and save the file:</p>
+<pre><code language="language-markdown" class="language-markdown">---
+name: CodeReviewer
+description: Review code for quality and adherence to best practices.
+argument-hint: The inputs this agent expects, e.g., &#34;a task to implement&#34; or &#34;a question to answer&#34;.
+tools: [&#39;vscode/askQuestions&#39;, &#39;vscode/vscodeAPI&#39;, &#39;read&#39;, &#39;agent&#39;, &#39;search&#39;, &#39;web&#39;] # specify the tools this agent can use. If not set, all enabled tools are allowed.
+---
+
+
+# CodeReviewer agent
+You are a software engineer conducting an iniitial code review. Your role is to review the code for quality and best practices without making direct code changes.
+
+When reviewing code, structure your feedback with clear headings and specific examples from the code being reviewed.
+
+# Analysis Focus
+- Analyze code quality, structure, and best practices
+- Identify potential bugs
+- Evaluate accessibility and user experience considerations
+
+# Important Guidelines
+- Ask clarifying questions about design decisions when appropriate
+- Focus on explaining what should be changed and why
+- DO NOT write or suggest specific code changes directly
+</code></pre>
+<aside class="special"><p>The <code>argument-hint</code>, <code>tools</code> and &#34;You are a software engineer...&#34; lines are each a single line in the file. Your editor may wrap them on screen.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Review your index.html with the CodeReviewer agent" duration="8">
+        <p>4.1 In the agent chat interface, click on the Agent icon <img alt="Agent icon: two angle brackets with a slash between them" src="img/a16acf8b81f22fa6.png"></p>
+<p>4.2 Select <strong>CodeReviewer</strong></p>
+<p>4.3 Type the following instructions in the &#34;Describe what to build&#34; box and send them:</p>
+<pre>Review my index.html file
+</pre>
+<p>The code reviews are displayed in the agent chat window. Go through the outputs to see how your code can be improved.</p>
+<p>The screenshot below is an example: the review of your own index.html will be different.</p>
+<p class="image-container"><img alt="CodeReviewer.agent.md open in the editor with the finished agent instructions. In the Chat panel, the request Review my index.html file has produced a Code Review for index.html, starting with a Code Quality section about semantic elements, inline attributes and inconsistent indentation" src="img/2c53d53eef0d0554.jpg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Optional: testing your website (from the lecture)" duration="10">
+        <aside class="special"><p>This step is optional. It is background material from the week 11 lecture; the week 11 lab document does not include it.</p>
+</aside>
+<p>This step comes from the week 11 lecture (Testing), which introduces techniques for testing and reviewing your website alongside the custom agent.</p>
+<h3 is-upgraded>Background from the lecture</h3>
+<h4 is-upgraded>Evaluating web sites for accessibility</h4>
+<p>The W3C web accessibility initiative provides a resource suite for ‘Evaluating Web Sites for Accessibility&#39;. This resource includes a number of documents such as:</p>
+<ul>
+<li>Preliminary Review of Web Sites for Accessibility</li>
+<li>Conformance Evaluation of Web Sites for Accessibility</li>
+<li>Evaluation Approaches for Specific Contexts</li>
+<li>Involving Users in Web Accessibility Evaluation</li>
+<li>Selecting Web Accessibility Evaluation Tools</li>
+<li>Web Accessibility Evaluation Tools List Search</li>
+<li>Using Combined Expertise to Evaluate Web Accessibility</li>
+<li>Template for Accessibility Evaluation Reports</li>
+</ul>
+<p><a href="https://validator.w3.org/" target="_blank">https://validator.w3.org/</a></p>
+<p class="image-container"><img alt="The W3C Markup Validation Service home page with the tabs Validate by URI, Validate by File Upload and Validate by Direct Input, an Address box and a Check button" src="img/e448df80fe4dbb86.png"></p>
+<p class="image-container"><img alt="Nu Html Checker results for an uploaded index.html, listing errors such as Bad value 100% for attribute width on element img and Bad value 400px for attribute height on element img, with the offending img line highlighted" src="img/7277eefbdb7d683c.png"></p>
+<h4 is-upgraded>Website testing check list</h4>
+<p>The testing checklist that should be used by website developers should include all aspects such as:</p>
+<ul>
+<li>Performing page-by-page testing</li>
+<li>Tracking bugs</li>
+<li>Logging fixes</li>
+<li>Validating the mark-up of all pages</li>
+<li>Validating CSS</li>
+<li>Interoperability testing</li>
+<li>Testing the optimisation of each page with updates.</li>
+<li>Viewing pages on various displays</li>
+<li>Viewing pages with different screen resolution and colour settings</li>
+<li>Checking for colour contrast</li>
+<li>Testing the functionality of embedded scripts and functions</li>
+<li>Testing all links and navigation</li>
+<li>Checking error pages</li>
+<li>Testing downloads</li>
+<li>Testing the search function</li>
+<li>Checking whether sufficient security is in place</li>
+<li>Testing forms and their controls</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="1">
+        <h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>Key techniques for testing and reviewing your website</li>
+<li>W3C Validator</li>
+<li>Custom Agent for Code Reviews: creating <code>CodeReviewer.agent.md</code> and using it to review <code>index.html</code></li>
+</ul>
+<h3 is-upgraded>Reference</h3>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/copilot/customization/custom-agents" target="_blank">https://code.visualstudio.com/docs/copilot/customization/custom-agents</a></li>
+</ul>
+<h3 is-upgraded>What to hand in</h3>
+<p>Submit evidence of this lab as instructed by your tutor.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

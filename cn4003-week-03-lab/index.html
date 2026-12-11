@@ -1,0 +1,868 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 3 Lab: Introduction to CSS with HTML II</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-03-lab"
+                  title="CN4003 Week 3 Lab: Introduction to CSS with HTML II"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>This lab collects the practices from Lesson 3, Introduction to CSS with HTML II. You will apply new CSS codes to last lesson&#39;s practice page, use Div tags for layout design, and then create HTML tables and forms.</p>
+<p>Before you start, you should have:</p>
+<ul>
+<li>studied last week&#39;s lecture;</li>
+<li>practised CSS;</li>
+<li>created your first HTML page.</li>
+</ul>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>More on Classes in CSS.</li>
+<li>Applying declaration to multiple elements.</li>
+<li>Ways to assign color variations.</li>
+<li>The Div Selector and layout design.</li>
+<li>Assigning Conditions in CSS.</li>
+<li>ID Selector.</li>
+<li>Creating Tables: HTML Codes and CSS Styling.</li>
+<li>Creating Forms: HTML Codes and CSS Styling.</li>
+<li>Images Referencing and the Assignment.</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>A code editor (e.g. Notepad++ or Visual Studio Code)</li>
+<li>A web browser</li>
+<li>Your page from the week 2 lab practice</li>
+<li>The week 3 starter files</li>
+</ul>
+<p><a href="starter.zip" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the week 3 starter files</paper-button></a></p>
+<h3 is-upgraded>How this lab is organised</h3>
+<p>The lab has two practices for you to complete: <strong>Lab Practice 3.1</strong> and <strong>Lab Practice 3.2</strong>. The steps before each practice go through the lecture code and starter files the practice depends on:</p>
+<ul>
+<li>Steps 2 to 6 (CSS classes, more CSS codes, the Div examples, ID selectors and conditions) lead to Lab Practice 3.1.</li>
+<li>Steps 8 to 10 (tables, forms and using images) lead to Lab Practice 3.2.</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll hand in</h3>
+<p>See the Summary step.</p>
+<p>The starter files are:</p>
+<table>
+<tr><th scope="col" colspan="1" rowspan="1"><p>File</p>
+</th><th scope="col" colspan="1" rowspan="1"><p>Used in</p>
+</th></tr>
+<tr><td colspan="1" rowspan="1"><p><code>textstyle.CSS</code>, <code>index.html</code>, <code>Fadi2.jpg</code>, <code>Background3.gif</code></p>
+</td><td colspan="1" rowspan="1"><p>CSS classes, Lab Practice 3.1</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>DivDemoPage.html</code></p>
+</td><td colspan="1" rowspan="1"><p>Div selector: first example</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>DivDemoPage2.html</code></p>
+</td><td colspan="1" rowspan="1"><p>Div selector: second example, Lab Practice 3.1</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>DivDemoPage3.html</code></p>
+</td><td colspan="1" rowspan="1"><p>Layered Divs: third example</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>Myfirstpage2.html</code></p>
+</td><td colspan="1" rowspan="1"><p>Lab Practice 3.1 (the combined page shown in the lecture)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>Table.html</code></p>
+</td><td colspan="1" rowspan="1"><p>Basic HTML tables, Lab Practice 3.2</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>FormExample.html</code></p>
+</td><td colspan="1" rowspan="1"><p>Creating HTML forms, Lab Practice 3.2</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Learn CSS classes and apply them to the first test page" duration="10">
+        <h3 is-upgraded>Defining a Class of Selectors</h3>
+<pre><code language="language-css" class="language-css">.highlight {color:red; font-size: 14px;}
+</code></pre>
+<p>Again, you can define this at CSS file, Embedded or inline but depending where you put it then it may or may not be shared by other HTML files.</p>
+<h3 is-upgraded>Using Class Selectors</h3>
+<pre><code language="language-html" class="language-html">&lt;H1 CLASS=&#34;highlight&#34;&gt;Important!&lt;/H1&gt;
+&lt;P CLASS=&#34;highlight&#34;&gt; Remember...&lt;/P&gt;
+</code></pre>
+<aside class="special"><p><strong>Remember:</strong> the tag word CLASS is used to execute the CSS code.</p>
+</aside>
+<h3 is-upgraded>Let&#39;s define more classes</h3>
+<pre><code language="language-css" class="language-css">.Centre {text-align:center;}
+
+.MyNewSectionStyle {
+font-family: Verdana;
+font-weight: Bold;
+ font-size: 16pt;
+color: Blue; }
+
+.MyParagraphStyle {
+font-family: Arial;
+font-size: 12pt;
+color: Black; }
+</code></pre>
+<p>Let&#39;s apply these to last lesson&#39;s practice.</p>
+<h3 is-upgraded>The CSS file: textstyle.CSS</h3>
+<p>The classes are added to the external CSS file <code>textstyle.CSS</code> (in the starter files):</p>
+<pre><code language="language-css" class="language-css">body{background-image:url(&#39;Background3.gif&#39;);} 		/* This adds the background to the pages */
+
+h1 {background-color:Green; text-align:Center;} 	/* Headings declared as H1 will be centered and Green */
+
+p {font-family:&#39;Arial&#39;; font-size:14px;color:blue;}	/* Paragraphs set as Arial, 14px, and Blue */
+	
+a:link {color:red;}    					/* Hyperlinks to be given Red color when not visited */
+	
+a:visited {color:green;} 				/* Hyperlinks to turn green once they are visited */
+
+
+.Centre {text-align:center;}				/* CSS Class called Centre. To be used for Paragraphs, Blockquotes, Divs, and others */
+
+.MyNewSectionStyle {font-family: Verdana;
+		    font-weight: Bold;font-size: 16pt;    
+		    color: Blue; }                      /* MyNewSectionStyle to be used when for the title of a new section  */
+
+.MyParagraphStyle {font-family: Arial;
+		   font-size: 12pt;color: Black; }      /* MyParagaphStyle to be used on those paragraphs that I want to assign a new style to. */
+</code></pre>
+<h3 is-upgraded>The HTML file: index.html</h3>
+<p>The page links to the CSS file and uses the classes with the <code>Class</code> attribute on the blockquote and the paragraphs (<code>index.html</code> in the starter files):</p>
+<pre><code language="language-html" class="language-html">&lt;!doctype html&gt;
+
+&lt;!-- This is a demo page created for Web Design. Copyright 2021 --&gt;
+
+&lt;html  lang=&#34;en&#34;&gt; &lt;!-- This tag is specify the language on this page is English, only by default this can be assumed the case with HTML --&gt;
+	&lt;head&gt; 		
+		&lt;Title&gt;My First Test Page&lt;/Title&gt; 
+
+                
+		&lt;link rel=&#34;stylesheet&#34; type=&#34;text/css&#34; href=&#34;textstyle.css&#34; /&gt; &lt;!-- The CSS link --&gt;
+	
+	&lt;/head&gt;
+     	&lt;body&gt; 
+		&lt;h1&gt; Welcome to our very first page in HTML&lt;/h1&gt;
+                
+		&lt;blockquote Class=&#34;MyNewSectionStyle&#34;&gt;
+   		We will be trying to demonstate all the tags today.
+		&lt;/blockquote&gt;
+		
+		
+		&lt;P Class=&#34;MyParagraphStyle&#34;&gt;
+		For our first &lt;STRONG&gt; Web Design &lt;/STRONG&gt; please read the &lt;EM&gt; HTML 5 &lt;/EM&gt; 
+		from books in the library and remember to &lt;U&gt; read the slides before you come to the class &lt;/U&gt; 
+		&lt;/P&gt;
+
+		&lt;P Class=&#34;MyParagraphStyle&#34;&gt; 
+		To get our slides, go to &lt;A HREF =http://www.uel.ac.uk&gt; our UEL website &lt;/A&gt;. 
+		However if you get stuck you can always &lt;A HREF = mailto:tutor@example.com&gt; email&lt;/A&gt; 
+		the tutor. 
+		&lt;/P&gt;
+
+		&lt;p Class=&#34;Centre&#34;&gt;
+		&lt;img SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;, Height=&#34;150&#34;, Width=&#34;125&#34;, Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;/p&gt;
+		
+		
+
+	&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Open the page in your browser:</p>
+<p class="image-container"><img alt="Browser showing the first test page: a green centred heading, a bold blue blockquote, two paragraphs with links, and the tutor’s photo centred below" src="img/10269a54a549cd40.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Learn more CSS codes: multiple selectors and colours" duration="5">
+        <h3 is-upgraded>Multiple Selectors assigned same declaration</h3>
+<pre><code language="language-css" class="language-css">h1, h2, h3 { color: White; }
+</code></pre>
+<h3 is-upgraded>Different ways of selection colours</h3>
+<ul>
+<li><strong>By naming:</strong> (17 colours) aqua, black, blue, fuchsia, gray, grey, green, lime, maroon, navy, olive, purple, red, silver, teal, white, and yellow.</li>
+<li><strong>Hexadecimal Value:</strong> This can give you millions of shades. <ul>
+<li>#FFFFFF (White) can have many shades</li>
+</ul>
+</li>
+</ul>
+<pre><code language="language-css" class="language-css">h1, h2 { color: #FFEBCD; }
+</code></pre>
+<p><strong>How to get the right shade?</strong></p>
+<ul>
+<li>Graphic packages (Photoshop, Fireworks, and others)</li>
+<li>Websites: <a href="https://www.w3schools.com/colors/colors_mixer.asp" target="_blank">https://www.w3schools.com/colors/colors_mixer.asp</a></li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Explore the Div selector: simple and layout examples" duration="12">
+        <h3 is-upgraded>DIV Selector</h3>
+<ul>
+<li>Stands for Division.</li>
+<li>Maybe used to divide your page into sections and control each section.</li>
+<li>Ultimately it is mostly used for layout design of a page.</li>
+<li>Tag: <code>&lt;Div&gt;....&lt;/Div&gt;</code></li>
+<li>Some key Attributes: <ul>
+<li>Height &amp; Width: In Pixels (200px) or could be by percentage of the screen (70%)</li>
+<li>Background-color: See the previous step.</li>
+<li>Float: Aligning the Div to the right or left</li>
+<li>Absolute Positioning using: Position, Left, Top, &amp; Z-index.</li>
+</ul>
+</li>
+</ul>
+<p>We shall look at three examples of using Div tag.</p>
+<h3 is-upgraded>First example: simple Div example</h3>
+<p>Open <code>DivDemoPage.html</code> from the starter files:</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;Head&gt;
+	&lt;Title&gt; Web Design: Testing Div tags &lt;/Title&gt;
+&lt;/Head&gt;
+
+&lt;body&gt;
+
+	&lt;p&gt;Standard Text&lt;/p&gt;
+
+	&lt;div style=&#34;color:#0000FF; background-color:Silver; text-align:Center&#34;&gt;
+  		&lt;h2&gt;Text inside the Div&lt;/h2&gt;
+  		&lt;p&gt;Another line inside the Div.&lt;/p&gt;
+	&lt;/div&gt;                                                  &lt;!-- Div tag demo --&gt;
+
+	&lt;p&gt;Another standard text&lt;/p&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser tab “Web Design: Testing Div tags” showing standard text, a silver Div with blue centred text, and another standard text line" src="img/3fdb39718b95f516.png"></p>
+<h3 is-upgraded>Second example: layout design</h3>
+<p>Open <code>DivDemoPage2.html</code> from the starter files. One Div contains the whole page; inside it are Divs for the title, the menu, the website content and the footer:</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;Head&gt;
+	&lt;Title&gt; Second Div Demo &lt;/Title&gt;
+&lt;/Head&gt;
+&lt;body&gt;
+
+	&lt;div style=&#34;width:100%;&#34;&gt;     							&lt;!-- The Div containing the whole page --&gt;
+
+		&lt;div style=&#34;Background-color:#66FF33; Height:50px&#34;&gt;				&lt;!-- The Div containing the title --&gt;
+
+			&lt;h2 style=&#34;Text-align:center;&#34;&gt;Div Tags for Layout Design&lt;/h2&gt;
+
+		&lt;/div&gt;   										
+
+		&lt;div style=&#34;Background-color:#3D9985; Height:500px; Width:100px; Float:left;&#34;&gt;	&lt;!-- The Div containing the menu --&gt;
+
+			&lt;Strong&gt;Home Page&lt;/Strong&gt;&lt;br&gt;&lt;br&gt;
+			About Us&lt;br&gt;&lt;br&gt;
+			Our Services&lt;br&gt;&lt;br&gt;
+			Contact us&lt;br&gt;&lt;br&gt;
+		&lt;/div&gt;										
+
+		&lt;div style=&#34;height:500px;width:500px;float:left;&#34;&gt; 				&lt;!-- The Div containing the website content --&gt;
+			&lt;p&gt;Your website content goes here. &lt;/p&gt;
+			&lt;p&gt; And No you cannot use this demo for your assignment! &lt;/p&gt;
+			&lt;p&gt; Create your own example &lt;/p&gt;
+		&lt;/div&gt;																		
+
+		&lt;div style=&#34;background-color:#2966AD; color: White; clear:both;text-align:center;&#34;&gt;	&lt;!-- The Div containing the footer --&gt;
+
+			 Dr. Fadi Safieddine  Copyright © 2021
+		&lt;/div&gt;										
+
+	&lt;/div&gt;										&lt;!-- The closing Tag for Div of the whole page --&gt;									
+ 
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser tab “Second Div Demo” showing a green title bar, a teal menu column on the left, the content area on the right and a blue footer" src="img/f7aaa456b7e0b67e.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Explore layered Divs (third Div example)" duration="8">
+        <h3 is-upgraded>Third example: layered Divs</h3>
+<p>Finally using Layered Div. For this we specify location and layer:</p>
+<ul>
+<li>Using: <ul>
+<li>Position: Absolute or relative to the document.</li>
+<li>Left &amp; Top: location in pixels</li>
+<li>Z-index: indicates sequence in case of several layers:1,2,3..</li>
+</ul>
+</li>
+<li>We can also specify border style: <ul>
+<li>Border-width, Border-style, &amp; Border-color</li>
+</ul>
+</li>
+</ul>
+<p>Let&#39;s demonstrate this by creating three-layer Divs: One Blue, One Green and One Yellow.</p>
+<pre><code language="language-html" class="language-html">&lt;!-- First is the Yellow Div with location Left 100px and Top 20px --&gt;
+&lt;div style=&#34; Background-color: yellow; text-align:center; position:absolute; left:100px; top:20px; Z-index:1; width:230px; height:100px; border-width: 3px; border-style: dotted; border-color: red; &#34;&gt;
+
+	&lt;h2&gt;Playing with Divs&lt;/h2&gt;
+	&lt;p&gt; Positioning &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Now we created two more in Green and Blue. But so as they would not fall on top of each other, we moved their locations to:</p>
+<ul>
+<li>Green one (left:120px; top:110px; Z-index:2;)</li>
+<li>Blue one (left:250px; top:50px; Z-index:3;)</li>
+</ul>
+<p>The full page is <code>DivDemoPage3.html</code> in the starter files:</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;Head&gt; 
+	&lt;Title&gt; Our Third Example of Div &lt;/Title&gt;
+&lt;body&gt;
+	&lt;!-- First is the Yellow Div with location Left 100px and Top 20px --&gt;
+	&lt;div style=&#34; Background-color: yellow; text-align:center; position:absolute; left:100px; top:20px; Z-index:1; width:230px; height:100px; border-width: 	3px; border-style: dotted; border-color: red; &#34;&gt;
+  
+		&lt;h2&gt;Playing with Divs&lt;/h2&gt;
+  		&lt;p&gt; Positioning &lt;/p&gt;
+	&lt;/div&gt;
+
+	&lt;!-- Second is the Green Div with location Left 120px and Top 230px --&gt;
+	&lt;div style=&#34; Background-color: Green;text-align:center; position:absolute; left:120px; top:110px; Z-index:2; width:230px; height:100px; border-width: 	3px; border-style: dotted; border-color: red; &#34;&gt;
+  
+		&lt;h2&gt;Playing with Divs&lt;/h2&gt;
+  		&lt;p&gt; Positioning &lt;/p&gt;
+	&lt;/div&gt;
+
+	&lt;!-- First is the Blue Div with location Left 250px and Top 230px --&gt;
+	&lt;div style=&#34; Background-color: Blue;text-align:center; position:absolute; left:250px; top:50px; Z-index:3; width:230px; height:100px; border-width: 	3px; border-style: dotted; border-color: red; &#34;&gt;
+  
+		&lt;h2&gt;Playing with Divs&lt;/h2&gt;
+  		&lt;p&gt; Positioning &lt;/p&gt;
+	&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser tab “Our Third Example of Div” showing three overlapping boxes with red dotted borders: yellow at the back, blue in the middle and green in front" src="img/3443131fde7424cb.png"></p>
+<aside class="special"><p>You can change sequence of the layers by simply change the Z-index sequence of each later</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Learn ID selectors and conditions in styling" duration="10">
+        <h3 is-upgraded>ID Selector</h3>
+<p>Like the concept of CLASS where we give a unique name a set of rules and we call them from the HTML document.</p>
+<ul>
+<li>Syntax: <code>#Name{ Declaration}</code></li>
+<li><code>&lt; Tag ID=&#34;Name...&gt;</code></li>
+</ul>
+<p>Only with ID&#39;s you should not call them more than once in one single HTML file.</p>
+<p><strong>CLASS</strong></p>
+<pre><code language="language-html" class="language-html">.highlight {color:red; font-size: 14px;}
+...................
+..................
+&lt;H1 CLASS=&#34;highlight&#34;&gt;Important!&lt;/H1&gt;
+&lt;P CLASS=&#34;highlight&#34;&gt; Remember...&lt;/P&gt;
+</code></pre>
+<p><strong>ID</strong></p>
+<pre><code language="language-html" class="language-html">#highlight {color:red; font-size: 14px;}
+...................
+..................
+&lt;H1 ID=&#34;highlight&#34;&gt;Important!&lt;/H1&gt;
+&lt;!-- You should not duplicate IDs --&gt;
+</code></pre>
+<h3 is-upgraded>Conditions in Styling</h3>
+<p>Maybe you styled all your paragraphs to be:</p>
+<pre><code language="language-css" class="language-css">P {font-size:12pt ; color: blue}
+</code></pre>
+<p>but if the paragraph has tag <code>&lt;B&gt;</code> for bold as well then you want to change the style completely to:</p>
+<pre><code language="language-css" class="language-css">{font-size:14pt ; color: black;}
+</code></pre>
+<p>Yes, you can!</p>
+<pre><code language="language-css" class="language-css">P B {font-size:14pt ; color: black;}
+</code></pre>
+<p>This setting does not care if the P tag comes before B tag or vice versa.</p>
+<p>If the sequence is important to you, then you can specify it as well:</p>
+<pre><code language="language-css" class="language-css">P &gt; B {font-size:14pt ; color: black;}
+</code></pre>
+<p>This means only when a B tag is contained within a Paragraph then the size and color would change.</p>
+<p>In this example: the B tag is called &#34;Child&#34; Selector whereas the P tag is called &#34;Parent&#34; Selector.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Practice 3.1: combine your first page with the Div layout" duration="30">
+        <h3 is-upgraded>Your task</h3>
+<ul>
+<li>Study the slides and notes</li>
+<li>Practice the new CSS codes</li>
+<li>Combine MyFirstpage.html with DivDemoPage2.html codes.</li>
+<li>Change the text and images to yours.</li>
+</ul>
+<h3 is-upgraded>What the result looks like</h3>
+<p>You are combining the first test page from the CSS classes step (<code>index.html</code>) with the layout of the second Div example (<code>DivDemoPage2.html</code>). The combined page shown in the lecture looks like this:</p>
+<p class="image-container"><img alt="Browser tab “My First Test Page” showing the first test page inside the Div layout: heading “Welcome to our very first page in HTML 5.0 with CSS” in the title bar, the teal menu on the left, the page content in the middle and the blue footer" src="img/be24176762643e9b.jpg"></p>
+<aside class="special"><p>The lecture&#39;s combined page is <code>Myfirstpage2.html</code> in the starter files. Try it yourself first, then compare.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Learn basic HTML tables" duration="15">
+        <p>Tables help us organize data into rows and columns.</p>
+<p><code>table</code> attributes are:</p>
+<ul>
+<li><strong>Border</strong><ul>
+<li>Specifies the table&#39;s border width in pixels</li>
+</ul>
+</li>
+<li><strong>Caption</strong><ul>
+<li>Describes the table&#39;s content and helps text-based browsers interpret table data</li>
+</ul>
+</li>
+<li><strong>Head section</strong> (header cell, defined with a <code>thead</code> element). Contains header information such as column names <ul>
+<li><code>tr</code> element (defines an individual table row)</li>
+<li><code>th</code> element (defines the columns in the head section)</li>
+</ul>
+</li>
+<li>Table Footer (defined with a <code>tfoot</code> element)</li>
+<li>Table Body (defined with a <code>tbody</code> element)</li>
+<li>Data cells (defined with <code>td</code> element)</li>
+</ul>
+<h3 is-upgraded>Basic HTML Table</h3>
+<pre><code language="language-html" class="language-html">    &lt;html&gt;
+   &lt;!-- Creating a basic table  --&gt;
+       &lt;head&gt;
+           &lt;title&gt;A simple HTML table&lt;/title&gt;
+     &lt;/head&gt;
+          &lt;body&gt;
+           &lt;!-- the &lt;table&gt; tag opens a table --&gt;
+
+       &lt;table border = &#34;1&#34; width = &#34;40%&#34;&gt;
+
+    &lt;caption&gt;&lt;strong&gt;Shopping list&lt;/strong&gt;&lt;/caption&gt;
+
+           &lt;!-- the &lt;thead&gt; is the first section of a table --&gt;
+          &lt;thead&gt;
+               &lt;tr&gt;              &lt;!-- &lt;tr&gt; inserts a table row --&gt;
+                 &lt;th&gt;Item&lt;/th&gt; &lt;!-- insert a heading cell --&gt;
+                 &lt;th&gt;Price&lt;/th&gt;
+              &lt;/tr&gt;
+           &lt;/thead&gt;
+               &lt;!-- the &lt;tfoot&gt; is the last section of a table footer --&gt;
+         &lt;tfoot&gt;
+              &lt;tr&gt;
+                  &lt;th&gt;Total&lt;/th&gt;
+                 &lt;th&gt;£5.75&lt;/th&gt;
+              &lt;/tr&gt;
+            &lt;/tfoot&gt;
+           &lt;!-- all table content is enclosed in t body  --&gt;
+            &lt;tbody&gt;
+               &lt;tr&gt;
+                  &lt;td&gt;Apple&lt;/td&gt; &lt;!-- insert a data cell --&gt;
+                  &lt;td&gt;£2.25&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;tr&gt;
+                 &lt;td&gt;Salt&lt;/td&gt;
+                  &lt;td&gt;£0.50&lt;/td&gt;
+               &lt;/tr&gt;
+               &lt;tr&gt;
+                  &lt;td&gt;Banana&lt;/td&gt;
+                  &lt;td&gt;£1.00&lt;/td&gt;
+               &lt;/tr&gt;
+               &lt;tr&gt;
+                  &lt;td&gt;toliet tissues&lt;/td&gt;
+                  &lt;td&gt;£2.00&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;
+         &lt;/table&gt;
+      &lt;/body&gt;
+   &lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser tab “A simple HTML table” showing the Shopping list table with plain grey borders: Item and Price headings, four rows and a Total row" src="img/21a84349081fd5c4.jpg"></p>
+<p>What is missing here is some styling:</p>
+<pre><code language="language-html" class="language-html">&lt;style&gt;
+table, td, th { border:1px solid gray;}
+th { background-color:olive; color:white; }
+td{ background-color:yellow; }
+&lt;/style&gt;
+</code></pre>
+<p>You can add these styles to the external CSS (without the word Style), embed it in the HTML file, or online.</p>
+<p class="image-container"><img alt="The same Shopping list table styled with olive heading and total rows in white text and yellow data cells" src="img/f7e7327ee05fe918.png"></p>
+<p>The styled table is <code>Table.html</code> in the starter files:</p>
+<pre><code language="language-html" class="language-html">    &lt;html&gt;
+   &lt;!-- Creating a basic table  --&gt;
+       &lt;head&gt;
+           	&lt;title&gt;A simple HTML table&lt;/title&gt;
+	&lt;style&gt;
+       		table, td, th { border:1px solid gray;}
+       		th { background-color:olive; color:white; }
+       		td{ background-color:yellow; align-text=center;}
+	&lt;/style&gt;
+
+     &lt;/head&gt;
+     &lt;body&gt;
+        
+    &lt;table border = &#34;1&#34; width = &#34;40%&#34; summary = &#34;Shopping list&#34;&gt;                                           
+        
+    &lt;caption&gt;&lt;strong&gt;Shopping list&lt;/strong&gt;&lt;/caption&gt;
+           &lt;!-- the &lt;thead&gt; is the first section of a table --&gt;
+          &lt;!-- it formats the table header area            --&gt;
+          &lt;thead&gt;             
+               &lt;tr&gt;              &lt;!-- &lt;tr&gt; inserts a table row --&gt;
+                 &lt;th&gt;Item&lt;/th&gt; &lt;!-- insert a heading cell --&gt;
+                 &lt;th&gt;Price&lt;/th&gt;
+              &lt;/tr&gt;            
+           &lt;/thead&gt;            
+  
+          &lt;!-- the &lt;tfoot&gt; is the last section of a table --&gt;
+         &lt;!-- it formats the table footer                --&gt;
+         &lt;tfoot&gt;             
+              &lt;tr&gt;             
+                  &lt;th&gt;Total&lt;/th&gt;
+                 &lt;th&gt;£5.75&lt;/th&gt;
+              &lt;/tr&gt;            
+            &lt;/tfoot&gt;            
+   
+           &lt;!-- all table content is enclosed  --&gt;
+            &lt;!-- within the &lt;tbody&gt;             --&gt;
+            &lt;tbody&gt;             
+               &lt;tr&gt;             
+                  &lt;td&gt;Apple&lt;/td&gt; &lt;!-- insert a data cell --&gt;
+                  &lt;td&gt;£2.25&lt;/td&gt;
+              &lt;/tr&gt;            
+            &lt;tr&gt;
+                 &lt;td&gt;Salt&lt;/td&gt;
+                  &lt;td&gt;£0.50&lt;/td&gt;
+               &lt;/tr&gt;
+
+               &lt;tr&gt;
+                  &lt;td&gt;Banana&lt;/td&gt;
+                  &lt;td&gt;£1.00&lt;/td&gt;
+               &lt;/tr&gt;
+   
+               &lt;tr&gt;
+                  &lt;td&gt;Toliet Tissues&lt;/td&gt;
+                  &lt;td&gt;£2.00&lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/tbody&gt;            
+   
+         &lt;/table&gt;
+   
+      &lt;/body&gt;
+   &lt;/html&gt; 
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Learn to create and style HTML forms" duration="20">
+        <p>Forms represent a mechanism to collecting or processing information from people viewing the website.</p>
+<ul>
+<li>We use tags <code>&lt;Form&gt;...&lt;/Form&gt;</code></li>
+</ul>
+<p>Lets start by viewing how to create two objects on an HTML page: Text Box and buttons.</p>
+<h3 is-upgraded>Text box</h3>
+<p>To create a text box:</p>
+<pre><code language="language-html" class="language-html">&lt;INPUT NAME = &#34;year&#34; TYPE = &#34;text&#34; SIZE =&#34;25&#34;&gt;
+</code></pre>
+<p>We specify name for object, a type, and size.</p>
+<p>Note that these codes appear with in the body tags <code>&lt;body&gt;...&lt;/body&gt;</code>.</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+        &lt;h1&gt;My First Form Element &lt;/h1&gt;
+
+        My Age is: &lt;INPUT NAME = &#34;year&#34; TYPE = &#34;text&#34; SIZE =&#34;25&#34;&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Page with the heading “My First Form Element” and a text box labelled “My Age is:”" src="img/68bf26f7dd93d5d6.jpg"></p>
+<h3 is-upgraded>Button</h3>
+<p>To create a button:</p>
+<pre><code language="language-html" class="language-html">&lt;INPUT TYPE = &#34;button&#34; VALUE =&#34;Calculate my age&#34; &gt;
+</code></pre>
+<p>We specify name for object, and caption is stored in ‘value&#39;. This will display a button with caption saying ‘Calculate my age&#39;</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+        &lt;h1&gt;My First Form Elements &lt;/h1&gt;
+
+        My Age is: &lt;INPUT NAME = &#34;year&#34; TYPE = &#34;text&#34; SIZE =&#34;25&#34;&gt;
+                  &lt;INPUT TYPE = &#34;button&#34; VALUE =&#34;Calculate my age&#34; &gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Page with the heading “My First Form Elements”, the “My Age is:” text box and a “Calculate my age” button" src="img/b223c4fb847a78ac.png"></p>
+<h3 is-upgraded>Multi-line text box, radio box and check box</h3>
+<p>Create a multi-line text box:</p>
+<pre><code language="language-html" class="language-html">Your Comments: &lt;TEXTAREA NAME= &#34;comments&#34; ROW = &#34;4&#34; COLS = &#34;36&#34;&gt; &lt;/TEXTAREA&gt;
+</code></pre>
+<p>Create a radio box:</p>
+<pre><code language="language-html" class="language-html">Select Gender: &lt;INPUT NAME= &#34;gender&#34; TYPE = &#34;radio&#34; VALUE = &#34;Male&#34;&gt; Male  ...
+</code></pre>
+<p>Create check box:</p>
+<pre><code language="language-html" class="language-html">Interest? &lt;INPUT NAME= &#34;reply&#34; TYPE = &#34;checkbox&#34; VALUE =&#34;Require reply&#34;&gt; Web Design
+</code></pre>
+<p class="image-container"><img alt="Form with the age text box and button, a Comments text area, Male and Female radio buttons, and four Interest check boxes" src="img/fd09457872f4f47.png"></p>
+<h3 is-upgraded>Drop down menu</h3>
+<p>Create drop down menu:</p>
+<p>Rate my website:</p>
+<pre><code language="language-html" class="language-html">&lt;SELECT NAME = &#34;rating&#34;&gt;
+&lt;OPTION SELECTED&gt; Amazing :-)
+&lt;OPTION&gt; 9 - 7
+&lt;OPTION&gt; 7 – 5
+&lt;OPTION&gt; 5 – 3
+&lt;OPTION&gt; 3 – 0 &lt;/SELECT&gt;
+</code></pre>
+<p class="image-container"><img alt="Form with a “Please rate my website:” drop-down list open, showing Amazing :-), 9 - 7, 7 – 5, 5 – 3 and 3 – 0" src="img/9537865d7823991b.png"></p>
+<h3 is-upgraded>Styling HTML Form</h3>
+<p>You can style your forms in CSS. Lets apply it to our last example:</p>
+<pre><code language="language-html" class="language-html">&lt;style&gt;
+body { background-color:olive; color:white;}
+input[type=&#34;text&#34;]
+{ width:150px; margin-bottom:10px; background-color:yellow; }
+input[type=&#34;button&#34;]
+{ width:120px; margin-left:35px; background color:green; color: white; }
+&lt;/style&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser tab “FormExample.html” showing the form on an olive background with white text, a yellow text box and a green “Calculate my age” button" src="img/6bb7f4dd3ad644b7.png"></p>
+<p>The complete form is <code>FormExample.html</code> in the starter files:</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+body { background-color:olive; color:white;}
+input[type=&#34;text&#34;]
+{
+width:150px;
+margin-bottom:10px;
+background-color:yellow;
+}
+input[type=&#34;button&#34;]
+{
+width:120px;
+margin-left:35px;
+background-color:green;
+color: white;
+}
+&lt;/style&gt;
+&lt;SCRIPT LANGUAGE = &#34;JavaScript&#34; FOR =&#34;AgeEvent&#34; EVENT = &#34;onclick&#34; &gt; &lt;/SCRIPT&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+        &lt;h1&gt;My First Form Elements &lt;/h1&gt;
+&lt;Form&gt;
+&lt;P ID = &#34;AgeEvent &#34; &gt; When is your birth year? &lt;/P&gt;
+&lt;INPUT NAME = &#34;year&#34; TYPE = &#34;text&#34; SIZE =&#34;25&#34;&gt;
+&lt;INPUT TYPE = &#34;button&#34; VALUE =&#34;Calculate my age&#34; ONCLICK =
+&#34;var Birthday;  Birthday = 2012 - year.value; alert(&#39;You will be &#39;+ Birthday + &#39; years old by the end of this year&#39;) &#34; &gt; 
+
+        &lt;/br&gt;
+        Comments: &lt;TEXTAREA NAME= &#34;comments&#34; ROW = &#34;4&#34; COLS = &#34;35&#34;&gt; &lt;/TEXTAREA&gt;
+        &lt;/br&gt; Gender: &lt;/br&gt;
+        &lt;INPUT NAME= &#34;gender&#34; TYPE = &#34;radio&#34; VALUE = &#34;Male&#34;&gt; Male
+        &lt;INPUT NAME= &#34;gender&#34; TYPE = &#34;radio&#34; VALUE = &#34;Male&#34;&gt; Female
+        &lt;/br&gt;
+        Interest:
+        &lt;/br&gt; &lt;INPUT NAME= &#34;reply&#34; TYPE = &#34;checkbox&#34; VALUE =&#34;Require reply&#34;&gt; Web design
+        &lt;INPUT NAME= &#34;reply&#34; TYPE = &#34;checkbox&#34; VALUE =&#34;Require reply&#34;&gt; Java Programming
+&lt;INPUT NAME= &#34;reply&#34; TYPE = &#34;checkbox&#34; VALUE =&#34;Require reply&#34;&gt; Computer Hardware
+&lt;INPUT NAME= &#34;reply&#34; TYPE = &#34;checkbox&#34; VALUE =&#34;Require reply&#34;&gt; Surfing the Internet
+&lt;p&gt;
+Please rate my website: 
+&lt;SELECT NAME = &#34;rating&#34;&gt;
+&lt;OPTION SELECTED&gt; Amazing :-)
+&lt;OPTION&gt; 9 - 7
+&lt;OPTION&gt; 7 – 5
+&lt;OPTION&gt; 5 – 3
+&lt;OPTION&gt; 3 – 0 &lt;/SELECT&gt;
+&lt;/p&gt;
+&lt;/Form&gt;
+&lt;/body&gt;
+&lt;/html&gt; 
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Using images in your assignment" duration="3">
+        <ol type="1">
+<li>Ideally students should create their own images or use images from websites that explicitly state copyright free images. You still have to reference it. <ul>
+<li><a href="http://search.creativecommons.org/" target="_blank">http://search.creativecommons.org/</a> (Good source)</li>
+</ul>
+</li>
+<li>We understand that to give the website a professional look: Images, pictures, and backgrounds professionally done may sometimes be needed. <ul>
+<li>Students still need to clearly reference all their images to their sources in the documentation. Failure to do so would be considered cheating and subject to Breach of Regulations.</li>
+</ul>
+</li>
+<li>Students should not use images that have watermarks on them.</li>
+<li>Students should not use the websites they created for anything other than their assignment submission unless all the images legally free for their use.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Practice 3.2: create a timetable table and group change form" duration="30">
+        <h3 is-upgraded>Your task</h3>
+<p>Create a table and submission form for this module where students can see their timetable and submit request to change their groups.</p>
+<aside class="special"><p>Use <code>Table.html</code> and <code>FormExample.html</code> from the starter files as a reference for the table and form codes.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="1">
+        <h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>More on Classes in CSS, and applying them to last lesson&#39;s practice.</li>
+<li>Applying declaration to multiple elements, and ways to assign color variations.</li>
+<li>The Div Selector and layout design: simple, layout and layered Divs.</li>
+<li>ID Selector and Assigning Conditions in CSS.</li>
+<li>Lab Practice 3.1: combining your first page with the Div layout.</li>
+<li>Creating Tables and Forms: HTML Codes and CSS Styling.</li>
+<li>Images Referencing and the Assignment.</li>
+<li>Lab practice 3.2: a timetable table and a group change request form.</li>
+</ul>
+<p>Submit evidence of this lab as instructed by your tutor.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

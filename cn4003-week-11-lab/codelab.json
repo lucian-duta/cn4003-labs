@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-10T12:44:54Z",
+  "id": "cn4003-week-11-lab",
+  "duration": 33,
+  "title": "CN4003 Week 11 Lab: Using Custom Agents in Visual Studio Code",
+  "authors": "CN4003 teaching team",
+  "summary": "Create a CodeReviewer custom agent in Visual Studio Code and use it to review the code of your website.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-11-lab"
+}

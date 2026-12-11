@@ -1,0 +1,373 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 7 Lab: Developing a home page with HTML and CSS</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-07-lab"
+                  title="CN4003 Week 7 Lab: Developing a home page with HTML and CSS"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>In this lab activity, we will develop a home page for a website using .html and .CSS.</p>
+<p>The project you create in this lab, the <strong>week7-lab</strong> folder (<code>index.html</code>, <code>styles.css</code> and <code>images/main.jpg</code>), is the starting point for the labs in weeks 8 to 11. Keep it safe: you will build on it in the following weeks.</p>
+<h3 is-upgraded>Prerequisites</h3>
+<ul>
+<li>None: this lab starts a new project from an empty folder.</li>
+</ul>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>Creating a project folder and an <code>index.html</code> file in Visual Studio Code</li>
+<li>Adding a horizontal navigation menu using HTML and CSS</li>
+<li>Adding an external CSS file and linking it to <code>index.html</code></li>
+<li>Adding a hover transition to the menu items</li>
+<li>Adding a heading, an image for a banner, some content and a footer</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>Visual Studio Code</li>
+<li>A web browser</li>
+<li>An image for the banner (step 6)</li>
+</ul>
+<p><a href="starter.zip" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the week 7 starter files</paper-button></a></p>
+<aside class="special"><p>The starter files contain only <code>images/main.jpg</code>, an example banner image. In step 6 you can use it, or download an image of your choice.</p>
+</aside>
+<h3 is-upgraded>What you&#39;ll hand in</h3>
+<p>Submit evidence of this lab as instructed by your tutor (see the Summary).</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create the project and index.html" duration="5">
+        <p><strong>1.1</strong> Create a New Folder called <strong>week7-lab</strong> and open the folder in Visual Studio Code.</p>
+<p><strong>1.2</strong> In this folder, add a new file called <strong>index.html</strong> and add the following code and save:</p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+    &lt;meta charset=&#34;UTF-8&#34;&gt;
+    &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1.0&#34;&gt;
+    &lt;title&gt;Week 7 Lab&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>The following screenshot shows the project structure and the files in VS Code:</p>
+<p class="image-container"><img alt="VS Code with the WEEK7-LAB folder open in the Explorer, containing index.html, and the editor showing the 11-line starting page" src="img/b534c322847f4302.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a horizontal navigation menu using HTML and CSS" duration="5">
+        <p><strong>2.1</strong> Add the following code to the <code>&lt;body&gt;</code> of index.html and save.</p>
+<pre><code language="language-html" class="language-html"> &lt;nav class=&#34;top-menu&#34;&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&#34;index.html&#34;&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;about.html&#34;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;research.html&#34;&gt;Our Research&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;services.html&#34;&gt;Services&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&#34;contact.html&#34;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+ &lt;/nav&gt;
+</code></pre>
+<p class="image-container"><img alt="VS Code showing index.html with the nav element and its five list items inside the body" src="img/83761c397337bb3.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add an external CSS file and link it to index.html" duration="10">
+        <p><strong>3.1</strong> Add an external CSS file called <strong>styles.css</strong> and add the following code to it:</p>
+<p>Create the file in the <strong>week7-lab</strong> folder, next to <code>index.html</code> (as in the screenshot after the code).</p>
+<pre><code language="language-css" class="language-css">/* basic reset and font */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+/* top navigation menu */
+nav.top-menu {
+    background-color: rgb(227, 227, 235);
+
+}
+
+
+nav.top-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* center menu items horizontally */
+    font-family: &#39;Gill Sans&#39;, &#39;Gill Sans MT&#39;, Calibri, &#39;Trebuchet MS&#39;, sans-serif;
+}
+</code></pre>
+<p class="image-container"><img alt="VS Code with styles.css added to the WEEK7-LAB folder and the editor showing the body, nav.top-menu and nav.top-menu ul rules" src="img/5ec388fee3531774.png"></p>
+<p><strong>3.2</strong> Link the <strong>styles.css</strong> to the <strong>index.html.</strong> Add the following code to the <code>&lt;head&gt;</code> of the <strong>index.html</strong></p>
+<pre><code language="language-html" class="language-html">    &lt;link rel=&#34;stylesheet&#34; href=&#34;styles.css&#34;&gt;
+</code></pre>
+<p><strong>3.3</strong> Preview the index.html file</p>
+<ul>
+<li>Right-click on <strong>index.html</strong></li>
+<li>Select <strong>Reveal in File Explorer</strong></li>
+<li>Double click the <strong>index.html file</strong> to open it in the browser</li>
+</ul>
+<p class="image-container"><img alt="File Explorer showing the files index.html and styles.css, with index.html selected" src="img/8bf0a08d8aa790da.png"></p>
+<p>Output:</p>
+<p class="image-container"><img alt="Browser showing a light grey bar with the five menu links as blue underlined text run together in the centre" src="img/be14af062fa7407.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Modify the CSS file to style the menu links and add a hover effect" duration="5">
+        <p><strong>4.1</strong> Add the following code to the end of <strong>styles.css</strong></p>
+<pre><code language="language-css" class="language-css">nav.top-menu a {
+    display: block;
+    padding: 14px 20px;
+    color: rgb(72, 72, 74);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+/* hover effect for each menu item */
+nav.top-menu a:hover {
+    background-color: #555;
+    color: white;
+}
+</code></pre>
+<p><strong>4.2</strong> Refresh your <strong>index.html</strong> page in your browser. Hover over the menu items to see the transition.</p>
+<p><strong>Output:</strong></p>
+<p class="image-container"><img alt="Browser showing a light grey menu bar with Home, About Us, Our Research, Services and Contact Us spaced out in grey text without underlines" src="img/3c008180d82934d3.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a heading, a banner image and some content to index.html" duration="15">
+        <p><strong>5.1</strong> Add the following code to the <code>&lt;body&gt;</code> of the <strong>index.html</strong></p>
+<p>Put it after the closing <code>&lt;/nav&gt;</code> tag, so that it appears below the menu (as in the output screenshot in 5.4).</p>
+<pre><code language="language-html" class="language-html">    &lt;div class=&#34;heading&#34;&gt;
+        &lt;h2&gt;Multi Agent Systems Group&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;main&#34;&gt;
+        &lt;img src=&#34;./images/main.jpg&#34; alt=&#34;Main Image&#34; width=&#34;100%&#34; height=&#34;400px&#34;&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&#34;content&#34;&gt;
+        &lt;p&gt;Welcome to the Multi Agent Systems Group! Our research focuses on the design and development of autonomous agents and multi-agent systems.&lt;/p&gt;
+    &lt;/div&gt;
+</code></pre>
+<p><strong>5.2</strong> Add the following code to the <strong>styles.css</strong> file</p>
+<pre><code language="language-css" class="language-css">/*main banner image*/
+.main{
+    margin-bottom: 300px;
+}
+
+.heading {
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2em;
+    font-family: &#39;Gill Sans&#39;, &#39;Gill Sans MT&#39;, Calibri, &#39;Trebuchet MS&#39;, sans-serif;
+}
+
+.content {
+    padding: 20px;
+    text-align: center;
+    width: 70%;
+    height: 20%;
+    margin: 0 auto; /* center horizontally */
+    border-style: outset;
+    background-color: rgb(242, 242, 247);
+    /*add spacing before and after the main content*/
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+</code></pre>
+<p><strong>5.3</strong> Create a <strong>sub-folder</strong> called <strong>images</strong> inside the <strong>week7-lab</strong> folder. Download an image, call it <strong>main.jpg</strong> or any other name of your choice, and save the <strong>main.jpg</strong> to the <strong>images</strong> folder.</p>
+<p class="image-container"><img alt="VS Code Explorer showing the WEEK7-LAB folder with an images sub-folder containing main.jpg, alongside index.html and styles.css" src="img/e8f762a142c76620.png"></p>
+<p><strong>5.4</strong> Refresh the index.html in your browser to see the output:</p>
+<p class="image-container"><img alt="Browser showing the grey menu bar, the heading Multi Agent Systems Group, a wide banner image of two hands reaching towards a glowing green circuit pattern, and the welcome text in a light grey box with an outset border" src="img/c63a7af4c49c26da.jpeg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add a footer" duration="5">
+        <p><strong>6.1</strong> Add the following code to the <strong>index.html</strong></p>
+<p>Put it after the content <code>&lt;div&gt;</code>, just before <code>&lt;/body&gt;</code>, so that it appears at the bottom of the page (as in the output screenshot in 6.3).</p>
+<pre><code language="language-html" class="language-html">    &lt;!--footer--&gt;
+   &lt;div class=&#34;footer&#34;&gt;
+     Copyrights reserved: Multi-Agent Systems Group
+   &lt;/div&gt;
+   &lt;!--end of footer--&gt;
+</code></pre>
+<p><strong>6.2</strong> Add the following code to the <strong>styles.css</strong></p>
+<pre><code language="language-css" class="language-css">/*footer*/
+ .footer{
+    margin-top: 100px;
+    padding-top: 30px;
+    background-color: rgb(242, 242, 247);
+    text-align: center;
+    height: 50px;
+ }
+</code></pre>
+<p><strong>6.3</strong> Refresh the <strong>index.html</strong> in your browser to see the output:</p>
+<p class="image-container"><img alt="The finished home page: menu bar, heading, banner image, welcome text box and a light grey footer reading Copyrights reserved: Multi-Agent Systems Group" src="img/57da4be4d2440288.jpeg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Personalise the menu colour and the footer" duration="10">
+        <h3 is-upgraded>Your task</h3>
+<p>Make changes to the navigation menu colour and the footer, to personalise it.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="2">
+        <h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>Creating the <strong>week7-lab</strong> project with <code>index.html</code> in Visual Studio Code</li>
+<li>Adding a horizontal navigation menu and styling it with an external CSS file, <code>styles.css</code></li>
+<li>Adding a hover transition to the menu items</li>
+<li>Adding a heading, a banner image, some content and a footer</li>
+<li>Personalising the navigation menu colour and the footer</li>
+</ul>
+<p>Keep your <strong>week7-lab</strong> folder: the labs in weeks 8 to 11 build on it.</p>
+<p>Submit evidence of this lab as instructed by your tutor.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

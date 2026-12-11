@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-10T12:42:33Z",
+  "id": "cn4003-week-06-lab",
+  "duration": 120,
+  "title": "CN4003 Week 6 Lab: Animations using CSS",
+  "authors": "CN4003 teaching team",
+  "summary": "Use CSS transitions and keyframe animations to build an animated menu and a project gallery, then add them to your own web page.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-06-lab"
+}

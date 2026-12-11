@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-11T09:22:43Z",
+  "id": "cn4003-week-05-lab",
+  "duration": 95,
+  "title": "CN4003 Week 5 Lab: More HTML \u0026 CSS",
+  "authors": "CN4003 teaching team",
+  "summary": "Use CSS to control image sizes, alignment and centring, add a background image, box content with the box model and add HTML lists.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-05-lab"
+}

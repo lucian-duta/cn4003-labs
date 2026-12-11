@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-10T12:49:22Z",
+  "id": "cn4003-week-10-lab",
+  "duration": 87,
+  "title": "CN4003 Week 10 Lab: Using GitHub Copilot as a Coding Assistant",
+  "authors": "CN4003 teaching team",
+  "summary": "Use GitHub Copilot in Visual Studio Code to add a services page with a validated registration form to your website.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-10-lab"
+}

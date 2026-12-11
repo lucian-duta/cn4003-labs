@@ -1,0 +1,676 @@
+
+<!doctype html>
+
+<html lang="en-GB">
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>CN4003 Week 5 Lab: More HTML &amp; CSS</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     
+    google-codelab #drawer ol li a { color: #5f6368; }
+    google-codelab #drawer ol li .step:before { background: #5f6368; }
+    google-codelab #drawer .metadata { color: #5f6368; }
+    google-codelab-step .instructions paper-button.colored,
+    google-codelab #done { background-color: #137333; }
+     
+    google-codelab-step pre .str, google-codelab-step code .str,
+    google-codelab-step pre .atv, google-codelab-step code .atv { color: #5bb974; }
+    google-codelab-step pre .kwd, google-codelab-step code .kwd { color: #ff63b8; }
+    google-codelab-step pre .lit, google-codelab-step code .lit,
+    google-codelab-step pre .dec, google-codelab-step code .dec { color: #8ab4f8; }
+     
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h3:not(.faq) {
+      font-weight: 500; margin: 20px 0 0 0; font-size: 20px; line-height: 1em;
+    }
+    google-codelab:not([theme="minimal"]) google-codelab-step .instructions h4 {
+      font-weight: 500; margin: 20px 0 0 0;
+    }
+     
+    google-codelab-step h2[tabindex="-1"]:focus { outline: none; }
+    google-codelab-step pre:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    .claat-sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="cn4003-week-05-lab"
+                  title="CN4003 Week 5 Lab: More HTML &amp; CSS"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>In week 2 we learned HTML and basic CSS, and in week 3 further CSS, specifically use of ‘Class&#39;, creating tables and forms. Week 4 had a break to focus on planning the website. In week 5 we continue programming: you will edit one of the first HTML pages you created and use CSS to work with images, backgrounds, boxes and lists.</p>
+<h3 class="checklist" is-upgraded>What you&#39;ll learn</h3>
+<ul class="checklist">
+<li>Controlling size of images with CSS</li>
+<li>Aligning images with CSS</li>
+<li>Centring images with CSS</li>
+<li>Shorthand backgrounds</li>
+<li>Boxes (layout) with the CSS box model</li>
+<li>HTML and CSS lists</li>
+</ul>
+<h3 is-upgraded>What you&#39;ll need</h3>
+<ul>
+<li>A code editor (the demonstrations use Notepad++)</li>
+<li>A web browser</li>
+<li>One of the first HTML pages you created, with its external CSS file</li>
+</ul>
+<h3 is-upgraded>Prerequisites</h3>
+<ul>
+<li>The week 2 and week 3 labs (your first HTML page and its CSS file)</li>
+</ul>
+<p>The demonstration files for this lesson (<code>Myfirstpage.html</code>, <code>textstyle.CSS</code> and the images they use) are in the starter download:</p>
+<p><a href="starter.zip" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the week 5 starter files</paper-button></a></p>
+<h3 is-upgraded>What you&#39;ll hand in</h3>
+<p>Save the page you edited in Lab Practices 5.1 to 5.5 (with its CSS file and images) to be uploaded with the remaining practices part of the lab engagement.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Practice 5.1: Control image sizes" duration="15">
+        <p>Work through the lecture material and the demonstration in this step, then complete <strong>Your task</strong> at the end of the step.</p>
+<h3 is-upgraded>Control image sizes using CSS</h3>
+<pre><code language="language-css" class="language-css">img.large {
+ width: 500px;
+ height: 500px;}
+
+img.medium {
+ width: 250px;
+ height: 250px;}
+
+img.small {
+ width: 100px;
+ height: 100px;}
+</code></pre>
+<p class="image-container"><img alt="Three copies of the same flower picture shown at large, medium and small sizes" src="img/c30b54fa4a4cbdc3.png"></p>
+<h3 is-upgraded>Demonstration of application</h3>
+<p>The CSS file (<code>textstyle.CSS</code>) with the image size classes added:</p>
+<pre><code language="language-css" class="language-css">body{background-image:url(&#39;Background3.gif&#39;);} 		/* This adds the background to the pages */
+
+h1 {background-color:Green; text-align:Center;} 	/* Headings declared as H1 will be centered and Green */
+
+p {font-family:&#39;Arial&#39;; font-size:14px;color:blue;}	/* Paragraphs set as Arial, 14px, and Blue */
+	
+a:link {color:red;}    					/* Hyperlinks to be given Red color when not visited */
+	
+a:visited {color:green;} 				/* Hyperlinks to turn green once they are visited */
+
+img.large {width: 500px; height: 500px;}   /* Sets size of an image as 500 by 500 pixels*/
+
+img.medium {width: 250px; height: 250px;} /* Sets size of an image as 500 by 500 pixels*/
+
+img.small {width: 100px;height: 100px;} /* Sets size of an image as 500 by 500 pixels */
+</code></pre>
+<p>The HTML file (<code>Myfirstpage.html</code>) with three images, each given a size class:</p>
+<pre><code language="language-html" class="language-html">&lt;!doctype html&gt;
+&lt;!-- This is a demo page created for Web Design Module. Copyright Dr Fadi Safieddine 2021 --&gt;
+&lt;html  lang=&#34;en&#34;&gt; &lt;!-- This tag is specify the language on this page is English, only by default this can be 			assumed the case with HTML --&gt;
+	&lt;head&gt; 		
+		&lt;Title&gt;MyFirst Test Page&lt;/Title&gt; 
+			&lt;link rel=&#34;stylesheet&#34; type=&#34;text/css&#34; href=&#34;textstyle.CSS&#34; /&gt; &lt;!-- The CSS link --&gt;
+	&lt;/head&gt;
+     	&lt;body&gt; 
+		&lt;h1&gt; Welcome to our very first page in HTML&lt;/h1&gt;
+		&lt;blockquote&gt;
+		For our first &lt;STRONG&gt; Web Design Page &lt;/STRONG&gt; please read the &lt;EM&gt; HTML 5 &lt;/EM&gt; 
+		from books in the library and remember to &lt;U&gt; read the slides before you come to the class &lt;/U&gt; 
+		&lt;/blockquote&gt;
+		&lt;P&gt; To get our slides, go to &lt;A HREF =http://www.uel.ac.uk&gt; our UEL website &lt;/A&gt;. 
+		However if you get stuck you can always &lt;A HREF = mailto:tutor@example.com&gt; email&lt;/A&gt; 
+		the tutor. 
+		&lt;/P&gt;
+		&lt;p&gt; &lt;!-- Demonstrating the different image sizes controlled from CSS file. --&gt;
+		&lt;img Class=&#34;large&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;img Class=&#34;medium&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;img Class=&#34;small&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;/p&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>The result in the browser:</p>
+<p class="image-container"><img alt="Browser showing the first page with the tutor’s photo three times: large, medium and small, side by side" src="img/bc665d3ab3c96e21.png"></p>
+<h3 is-upgraded>Your task</h3>
+<p>Take the time to edit any of the first HTML pages you created and do the following:</p>
+<ol type="1">
+<li>Edit the CSS file with the different image sizes.</li>
+<li>Edit the HTML to have three images instead of one.</li>
+<li>Add the different image sizes classes to the images.</li>
+<li>Save it to be uploaded with the remaining practices part of the lab engagement.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Practice 5.2: Align images" duration="15">
+        <p>Work through the lecture material and the demonstration in this step, then complete <strong>Your task</strong> at the end of the step.</p>
+<h3 is-upgraded>What is ‘align&#39;?</h3>
+<p>Images can be aligned left, centre or right.</p>
+<h3 is-upgraded>Align images using CSS</h3>
+<pre><code language="language-css" class="language-css">img.align-left {
+ float: left;
+ margin-right: 10px;}
+
+img.align-right {
+ float: right;
+ margin-left: 10px;}
+</code></pre>
+<aside class="special"><p>Note: It&#39;s important to create a gap between text and pictures.</p>
+</aside>
+<p class="image-container"><img alt="A flower picture floated left with text beside it, and a second flower picture floated right" src="img/c05da51d6794b9a3.png"></p>
+<h3 is-upgraded>Demonstration of application</h3>
+<p>The CSS file (<code>textstyle.CSS</code>) with the alignment classes added:</p>
+<pre><code language="language-css" class="language-css">body{background-image:url(&#39;Background3.gif&#39;);} 		/* This adds the background to the pages */
+
+h1 {background-color:Green; text-align:Center;} 	/* Headings declared as H1 will be centered and Green */
+
+p {font-family:&#39;Arial&#39;; font-size:14px;color:blue;}	/* Paragraphs set as Arial, 14px, and Blue */
+	
+a:link {color:red;}    					/* Hyperlinks to be given Red color when not visited */
+	
+a:visited {color:green;} 				/* Hyperlinks to turn green once they are visited */
+
+img.large {width: 500px; height: 500px;}   /* Sets size of an image as 500 by 500 pixels*/
+
+img.medium {width: 250px; height: 250px;} /* Sets size of an image as 500 by 500 pixels*/
+
+img.small {width: 100px;height: 100px;} /* Sets size of an image as 500 by 500 pixels */
+
+img.align-left {float: left; margin-right: 10px;} /*Allows the image to float to the right side of the page */
+
+img.align-right {float: right; margin-left: 10px;} /*Alows the image to float to the left side of the page */
+</code></pre>
+<p>The HTML file (<code>Myfirstpage.html</code>) with the alignment classes added to the medium and small images:</p>
+<pre><code language="language-html" class="language-html">&lt;!doctype html&gt;
+&lt;!-- This is a demo page created for Web Design Module. Copyright Dr Fadi Safieddine 2021 --&gt;
+&lt;html  lang=&#34;en&#34;&gt; &lt;!-- This tag is specify the language on this page is English, only by default this can be 			assumed the case with HTML --&gt;
+	&lt;head&gt; 		
+		&lt;Title&gt;MyFirst Test Page&lt;/Title&gt; 
+			&lt;link rel=&#34;stylesheet&#34; type=&#34;text/css&#34; href=&#34;textstyle.CSS&#34; /&gt; &lt;!-- The CSS link --&gt;
+	&lt;/head&gt;
+     	&lt;body&gt; 
+		&lt;h1&gt; Welcome to our very first page in HTML&lt;/h1&gt;
+		&lt;blockquote&gt;
+		For our first &lt;STRONG&gt; Web Design Page &lt;/STRONG&gt; please read the &lt;EM&gt; HTML 5 &lt;/EM&gt; 
+		from books in the library and remember to &lt;U&gt; read the slides before you come to the class &lt;/U&gt; 
+		&lt;/blockquote&gt;
+		&lt;P&gt; To get our slides, go to &lt;A HREF =http://www.uel.ac.uk&gt; our UEL website &lt;/A&gt;. 
+		However if you get stuck you can always &lt;A HREF = mailto:tutor@example.com&gt; email&lt;/A&gt; 
+		the tutor. 
+		&lt;/P&gt;
+		&lt;p&gt; &lt;!-- Demonstrating the different image sizes controlled from CSS file. --&gt;
+		&lt;img Class=&#34;large&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;img Class=&#34;medium , align-right&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;img Class=&#34;small , align-left&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;, Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;/p&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Note how we can call multiple classes to the HTML document: <code>Class=&#34;medium , align-right&#34;</code> and <code>Class=&#34;small , align-left&#34;</code>.</p>
+<p>The result in the browser:</p>
+<p class="image-container"><img alt="Browser showing the small image floated left, the large image next to it, and the medium image floated to the right edge of the page" src="img/2ae4a7f25d8fe6bd.png"></p>
+<h3 is-upgraded>Your task</h3>
+<p>Edit the same page you created earlier with the three images:</p>
+<ol type="1">
+<li>Edit the CSS file with the different alignments.</li>
+<li>Add the different alignment classes to the images.</li>
+<li>Save it to be uploaded with the remaining practices part of the lab engagement.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Practice 5.3: Centring images and backgrounds" duration="15">
+        <p>Work through the lecture material and the demonstration in this step, then complete <strong>Your task</strong> at the end of the step.</p>
+<h3 is-upgraded>Centering images using CSS</h3>
+<pre><code language="language-css" class="language-css">img.align-center {
+ display: block;
+ margin: 0px auto;}
+</code></pre>
+<ul>
+<li>Display property needs to be added here to center the image.</li>
+<li>Margin property needs to be auto for left and right margins.</li>
+</ul>
+<p>With block and centred:</p>
+<p class="image-container"><img alt="Browser showing the large image centred on its own line, with the small and medium images below it on the left and right" src="img/350031761c24c0fb.png"></p>
+<p>Without block and centred:</p>
+<p class="image-container"><img alt="Browser showing the large image not centred: it sits between the small image on the left and the medium image on the right" src="img/41c0af8110e2fbc6.png"></p>
+<h3 is-upgraded>Backgrounds</h3>
+<pre><code language="language-css" class="language-css">body {
+  background: #ffffff url(&#34;images/
+    tulip.gif&#34;) no-repeat top right;}
+</code></pre>
+<p>You need to specify the values in the following order (but any can be missed):</p>
+<ol type="1">
+<li><code>background-color</code></li>
+<li><code>background-image</code></li>
+<li><code>background-repeat</code></li>
+<li><code>background-attachment</code> would be next (not used here)</li>
+<li><code>background-position</code></li>
+</ol>
+<p class="image-container"><img alt="A Planting Guide page with a tulip drawing as a background image in the top right corner" src="img/8a41152f5039297b.png"></p>
+<h3 is-upgraded>Demonstration of application</h3>
+<p>The CSS file (<code>textstyle.CSS</code>) with the shorthand background (line 2) and the <code>align-center</code> class (last line):</p>
+<pre><code language="language-css" class="language-css">body {background: #ffffff url(&#34;CSSlogo.gif&#34;) no-repeat top right;}
+
+h1 {background-color:Green; text-align:Center;} 	/* Headings declared as H1 will be centered and Green */
+
+p {font-family:&#39;Arial&#39;; font-size:14px;color:blue;}	/* Paragraphs set as Arial, 14px, and Blue */
+	
+a:link {color:red;}    					/* Hyperlinks to be given Red color when not visited */
+	
+a:visited {color:green;} 				/* Hyperlinks to turn green once they are visited */
+
+img.large {display: block; width: 500px; height: 500px;}   /* Sets size of an image as 500 by 500 pixels*/
+
+img.medium {width: 250px; height: 250px;} /* Sets size of an image as 500 by 500 pixels*/
+
+img.small {width: 100px;height: 100px;} /* Sets size of an image as 500 by 500 pixels */
+
+img.align-left {float: left; margin-right: 10px;} /*Allows the image to float to the right side of the page */
+
+img.align-right {float: right; margin-left: 10px;} /*Allows the image to float to the left side of the page */
+
+img.align-center { margin: 0px auto;} /*Allows the image to be centre of the page. */
+</code></pre>
+<p>The result in the browser:</p>
+<p class="image-container"><img alt="Browser showing the page with the CSS logo background image in the top right corner and the large image centred" src="img/473d35a24f81d11a.png"></p>
+<h3 is-upgraded>Your task</h3>
+<p>Follow these steps:</p>
+<ol type="1">
+<li>Edit the background to include a floating image (any image of your choice).</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Boxes and the box model" duration="10">
+        <p>This step introduces boxes. Try the <strong>Now practice this</strong> page, then Lab Practice 5.4 in the next step applies boxes to your own page.</p>
+<h3 is-upgraded>Divs in web design</h3>
+<p>We already learned about them but we will go into more details:</p>
+<ul>
+<li>Floating div</li>
+<li>For layout design: note you can have fixed and resizable boxes.</li>
+</ul>
+<p class="image-container"><img alt="A parent div containing a resizable block at the top and bottom, two fixed height, fixed width boxes and one resizable box with a starting width of 949px" src="img/6f21a68e40fcbb3b.png"></p>
+<h3 is-upgraded>Boxes in web design</h3>
+<p>Important terms when it comes to boxes:</p>
+<p class="image-container"><img alt="The box model: content inside padding, inside border, inside margin, with width measured across the content" src="img/43f251c893218c2d.png"></p>
+<p>What do these terms mean?</p>
+<ul>
+<li><strong>Margin</strong>: the distance between the box and everything else.</li>
+<li><strong>Border</strong>: the line that surrounds the box. You can make it thin, thick, set colour to it, or make it invisible.</li>
+<li><strong>Padding</strong>: the space you set between the border and the text inside the box.</li>
+<li><strong>Content</strong>: the text, image, or video you put inside the box.</li>
+<li>Code: <code>div{...}</code></li>
+</ul>
+<p>What will this CSS code do?</p>
+<pre><code language="language-css" class="language-css">div {
+    width: 300px;
+    border: 25px solid green;
+    padding: 25px;
+    margin: 25px;
+}
+</code></pre>
+<h3 is-upgraded>Now practice this</h3>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+   &lt;html&gt;
+       &lt;head&gt;
+          &lt;style&gt;
+             div {
+	  background-color: lightgrey;
+	  width: 300px;
+	  border: 25px solid blue;
+	  padding: 25px;
+	  margin: 25px;
+                   }
+         &lt;/style&gt;
+     &lt;/head&gt;
+   &lt;body&gt;
+
+      &lt;h2&gt;Demonstrating the Box Model&lt;/h2&gt;
+
+         &lt;p&gt;The CSS box model is essentially a box that wraps around every HTML element. It consists of: borders, padding, margins, and the    actual content.&lt;/p&gt;
+
+         &lt;div&gt;This text is the actual content of the box. Can you point out the 25px padding, 25px margin and a 25px blue border? After practicing this, I will be able, with confidence, to use boxes in HTML and CSS.&lt;/div&gt;
+
+    &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser showing the heading Demonstrating the Box Model, a paragraph, and the box text inside a grey box with a thick blue border" src="img/c0b36f9bec6d8e30.png"></p>
+<p>Change the code and content. Then practice some of the attributes in the next section (Examples of other box attributes).</p>
+<h3 is-upgraded>Examples of other box attributes</h3>
+<pre><code language="language-css" class="language-css">Height : 300px;
+Width: 400px;
+Min-width: 75%;
+Max-width: 100%;
+Background-colour: #ee2e80;
+Text-align: left;
+Overflow: hidden;
+Overflow: scroll;
+Border-style: solid; (or: dotted, dashed, double, groove, ridge, inset, or outset).
+Visibility: hidden;
+box-shadow: 5px 5px 5px #777777;
+border-radius: 10px;
+</code></pre>
+<p class="image-container"><img alt="Border styles inset, outset, dashed, dotted, ridge, groove, solid and double, each shown around a small table" src="img/a468a4d2009ec693.png"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Practice 5.4: Box part of your page" duration="10">
+        <p>Look at the demonstration in this step, then complete <strong>Your task</strong> at the end of the step.</p>
+<h3 is-upgraded>Demonstration of application</h3>
+<p>Notice I changed the width to 500px. The HTML file (<code>Myfirstpage.html</code>) with the embedded CSS (<code>&lt;style&gt;</code>) and the large image boxed in a <code>div</code>:</p>
+<pre><code language="language-html" class="language-html">&lt;!doctype html&gt;
+&lt;!-- This is a demo page created for Web Design Module. Copyright Dr Fadi Safieddine 2021 --&gt;
+&lt;html  lang=&#34;en&#34;&gt; &lt;!-- This tag is specify the language on this page is English, only by default this can be 			assumed the case with HTML --&gt;
+	&lt;head&gt; 		
+		&lt;Title&gt;MyFirst Test Page&lt;/Title&gt; 
+			&lt;link rel=&#34;stylesheet&#34; type=&#34;text/css&#34; href=&#34;textstyle.CSS&#34; /&gt; &lt;!-- The CSS link --&gt;
+				&lt;style&gt;
+				div {
+					background-color: lightgrey;
+					width: 500px;
+					border: 25px solid blue;
+					padding: 25px;
+					margin: 25px;
+                   }
+				&lt;/style&gt;
+
+	&lt;/head&gt;
+     	&lt;body&gt; 
+		&lt;h1&gt; Welcome to our very first page in HTML&lt;/h1&gt;
+		&lt;blockquote&gt;
+		For our first &lt;STRONG&gt; Web Design Page &lt;/STRONG&gt; please read the &lt;EM&gt; HTML 5 &lt;/EM&gt; 
+		from books in the library and remember to &lt;U&gt; read the slides before you come to the class &lt;/U&gt; 
+		&lt;/blockquote&gt;
+		&lt;P&gt; To get our slides, go to &lt;A HREF =http://www.uel.ac.uk&gt; our UEL website &lt;/A&gt;. 
+		However if you get stuck you can always &lt;A HREF = mailto:tutor@example.com&gt; email&lt;/A&gt; 
+		the tutor. 
+		&lt;/P&gt;
+		&lt;p&gt; &lt;!-- Demonstrating the different image sizes controlled from CSS file. --&gt;
+		&lt;div&gt; &lt;img Class=&#34;large , align-center&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt; &lt;/div&gt;
+		&lt;img Class=&#34;medium , align-right&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;img Class=&#34;small , align-left&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;, Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;/p&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>The result in the browser:</p>
+<p class="image-container"><img alt="Browser showing the large image inside a grey box with a thick blue border" src="img/335cfcad6838cdbb.png"></p>
+<h3 is-upgraded>Your task</h3>
+<p>Follow these steps:</p>
+<ol type="1">
+<li>Embed CSS to your page and pick any of the paragraphs or image to be boxed in a blue box.</li>
+<li>Save the work.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Lab Practice 5.5: Lists" duration="15">
+        <p>Work through the lecture material and the demonstration in this step, then complete <strong>Your task</strong> at the end of the step.</p>
+<h3 is-upgraded>What are HTML lists?</h3>
+<p class="image-container"><img alt="An example page explaining unordered lists, where ordering doesn’t matter, and ordered lists, where ordering does matter" src="img/45841a9e970453fc.png"></p>
+<h3 is-upgraded>What are CSS lists?</h3>
+<p class="image-container"><img alt="CSS list style types: disc, circle, square, decimal, decimal-leading-zero, upper-latin, lower-latin and none" src="img/11a2aa88f72cf54a.png"></p>
+<h3 is-upgraded>Unordered list</h3>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h2&gt;An unordered HTML list&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Study&lt;/li&gt;
+  &lt;li&gt;Practice&lt;/li&gt;
+  &lt;li&gt;Work on the assignment&lt;/li&gt;
+&lt;/ul&gt;  
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p class="image-container"><img alt="Browser showing the heading An unordered HTML list with three bullet points: Study, Practice, Work on the assignment" src="img/95b0ff463236b284.png"></p>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h2&gt;An unordered HTML list&lt;/h2&gt;
+
+&lt;ul style=&#34;list-style-type:square&#34;&gt;
+  &lt;li&gt;Study&lt;/li&gt;
+  &lt;li&gt;Practice&lt;/li&gt;
+  &lt;li&gt;Work on the assignment&lt;/li&gt;
+&lt;/ul&gt;  
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Other styles: disc, circle, or none.</p>
+<h3 is-upgraded>Ordered list</h3>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h2&gt;An ordered HTML list&lt;/h2&gt;
+
+&lt;ol&gt;
+     &lt;li&gt;Study&lt;/li&gt;
+     &lt;li&gt;Practice&lt;/li&gt;
+     &lt;li&gt;Work on the assignment&lt;/li&gt;
+&lt;/ol&gt; 
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<pre><code language="language-html" class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h2&gt;An ordered HTML list&lt;/h2&gt;
+
+&lt;ol type=&#34;1&#34;&gt;
+     &lt;li&gt;Study&lt;/li&gt;
+     &lt;li&gt;Practice&lt;/li&gt;
+     &lt;li&gt;Work on the assignment&lt;/li&gt;
+&lt;/ol&gt; 
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Other types: A, a, I or i.</p>
+<h3 is-upgraded>Adding image attribute of lists</h3>
+<pre><code language="language-css" class="language-css">ul {list-style-image: url(&#34;star.png&#34;);}
+</code></pre>
+<p class="image-container"><img alt="A list of poems where each item has a pink star image as its bullet" src="img/7aa1bc475b34ac7e.png"></p>
+<h3 is-upgraded>Demonstration of application</h3>
+<p>The HTML file (<code>Myfirstpage.html</code>) with an ordered list of favourite modules added:</p>
+<pre><code language="language-html" class="language-html">&lt;!doctype html&gt;
+&lt;!-- This is a demo page created for Web Design Module. Copyright Dr Fadi Safieddine 2021 --&gt;
+&lt;html  lang=&#34;en&#34;&gt; &lt;!-- This tag is specify the language on this page is English, only by default this can be 			assumed the case with HTML --&gt;
+	&lt;head&gt; 		
+		&lt;Title&gt;MyFirst Test Page&lt;/Title&gt; 
+			&lt;link rel=&#34;stylesheet&#34; type=&#34;text/css&#34; href=&#34;textstyle.CSS&#34; /&gt; &lt;!-- The CSS link --&gt;
+				&lt;style&gt;
+				div {
+					background-color: lightgrey;
+					width: 500px;
+					border: 25px solid blue;
+					padding: 25px;
+					margin: 25px;
+                   }
+				&lt;/style&gt;
+
+	&lt;/head&gt;
+     	&lt;body&gt; 
+		&lt;h1&gt; Welcome to our very first page in HTML&lt;/h1&gt;
+		&lt;blockquote&gt;
+		For our first &lt;STRONG&gt; Web Design Page &lt;/STRONG&gt; please read the &lt;EM&gt; HTML 5 &lt;/EM&gt; 
+		from books in the library and remember to &lt;U&gt; read the slides before you come to the class &lt;/U&gt; 
+		&lt;/blockquote&gt;
+		&lt;P&gt; To get our slides, go to &lt;A HREF =http://www.uel.ac.uk&gt; our UEL website &lt;/A&gt;. 
+		However if you get stuck you can always &lt;A HREF = mailto:tutor@example.com&gt; email&lt;/A&gt; 
+		the tutor. 
+		&lt;/P&gt;
+		&lt;h2&gt; Here is the list of my favourate modules: &lt;/h2&gt;
+		&lt;ol&gt;
+			&lt;li&gt;CN4003: Web Technologies&lt;/li&gt;
+			&lt;li&gt;CN4005: Mental Wealth&lt;/li&gt;
+			&lt;li&gt;And any module Dr Fadi Teaches! &amp;#128522&lt;/li&gt;
+       &lt;/ol&gt; 
+
+		&lt;p&gt; &lt;!-- Demonstrating the different image sizes controlled from CSS file. --&gt;
+		&lt;div&gt; &lt;img Class=&#34;large , align-center&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt; &lt;/div&gt;
+		&lt;img Class=&#34;medium , align-right&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;,  Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;img Class=&#34;small , align-left&#34;, SRC=&#34;fadi2.jpg&#34;, border=&#34;1&#34;, Alt=&#34;Tutor&#39;s image&#34;&gt;
+		&lt;/p&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Note: <code>&amp;#128522</code> is HTML code for smiling Emoji.</p>
+<p>The result in the browser:</p>
+<p class="image-container"><img alt="Browser showing the heading Here is the list of my favourate modules with a numbered list of three modules ending in a smiling emoji, above the boxed image" src="img/e1f2d7769cd7967b.png"></p>
+<h3 is-upgraded>Your task</h3>
+<ol type="1">
+<li>Create an order list of your favourite subjects so far.</li>
+<li>Add the list to your Web page and save.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Additional Practice and Home Practice" duration="10">
+        <h3 is-upgraded>Additional Practice: positioning images with background</h3>
+<p>Positioning images with background: this shows how contrast between images and overlaid text affects readability. The slide labels text placed over the image as &#34;HIGH CONTRAST&#34;, &#34;LOW CONTRAST&#34; and &#34;SCREEN&#34; (&#34;readable&#34;).</p>
+<p class="image-container"><img alt="A dark silhouette of a tree used as the background image" src="img/14e08c601530dc1c.png"></p>
+<h3 is-upgraded>Home Practice: transparent backgrounds</h3>
+<p>Research how you can have a div with different transparent background like the image above.</p>
+<p>Feedback: <a href="https://www.w3schools.com/css/css_image_transparency.asp" target="_blank">https://www.w3schools.com/css/css_image_transparency.asp</a></p>
+<h3 is-upgraded>Home Practice: shapes of boxes</h3>
+<p>Try these different shapes of boxes: <a href="https://www.w3schools.com/howto/howto_css_shapes.asp" target="_blank">https://www.w3schools.com/howto/howto_css_shapes.asp</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="2">
+        <h3 class="checklist" is-upgraded>What we&#39;ve covered</h3>
+<ul class="checklist">
+<li>Controlling size of images with CSS classes</li>
+<li>Aligning images with <code>float</code> and margins</li>
+<li>Centring images with <code>display: block</code> and <code>margin: 0px auto</code></li>
+<li>Shorthand backgrounds</li>
+<li>Boxes (layout): margin, border, padding and content</li>
+<li>Ordered and unordered lists, list styles and image bullets</li>
+</ul>
+<h3 is-upgraded>Lab engagement</h3>
+<p>Save the page you edited in Lab Practices 5.1 to 5.5 (with its CSS file and images) to be uploaded with the remaining practices part of the lab engagement.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script>
+  
+  (function() {
+    var codelab = document.querySelector('google-codelab');
+    if (!codelab) return;
+    var live, lastStep = null;
+
+    function setup() {
+      
+      var title = codelab.querySelector('#codelab-title');
+      if (title && !title.hasAttribute('role')) title.setAttribute('role', 'banner');
+      var drawer = codelab.querySelector('#drawer');
+      if (drawer) {
+        if (drawer.tagName !== 'NAV') drawer.setAttribute('role', 'navigation');
+        drawer.setAttribute('aria-label', 'Codelab steps');
+      }
+      var main = codelab.querySelector('#main');
+      if (main && !main.hasAttribute('role')) main.setAttribute('role', 'main');
+      
+      codelab.querySelectorAll('google-codelab-step aside').forEach(function(a) {
+        a.setAttribute('role', 'note');
+      });
+      
+      codelab.querySelectorAll('google-codelab-step pre').forEach(function(p) {
+        p.setAttribute('tabindex', '0');
+      });
+      
+      
+      hideIcons();
+      new MutationObserver(hideIcons).observe(codelab, {childList: true, subtree: true});
+      
+      var labels = {'#arrow-back': 'Close codelab', '#menu': 'Show or hide the list of steps'};
+      Object.keys(labels).forEach(function(sel) {
+        var el = codelab.querySelector(sel);
+        if (el) el.setAttribute('aria-label', labels[sel]);
+      });
+      
+      live = document.createElement('div');
+      live.className = 'claat-sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      update(false);
+      new MutationObserver(function() { update(true); })
+          .observe(codelab, {attributes: true, subtree: true, attributeFilter: ['selected']});
+    }
+
+    function hideIcons() {
+      codelab.querySelectorAll('.material-icons:not([aria-hidden]), iron-icon:not([aria-hidden])')
+          .forEach(function(i) { i.setAttribute('aria-hidden', 'true'); });
+    }
+
+    function update(moveFocus) {
+      var steps = Array.prototype.slice.call(codelab.querySelectorAll('google-codelab-step'));
+      var idx = -1;
+      steps.forEach(function(s, i) { if (s.hasAttribute('selected')) idx = i; });
+      if (idx < 0 || idx === lastStep) return;
+      lastStep = idx;
+      
+      codelab.querySelectorAll('#drawer li a').forEach(function(a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      if (!moveFocus) return;
+      var heading = steps[idx].querySelector('h2');
+      var text = heading ? heading.textContent.trim() : ('Step ' + (idx + 1));
+      live.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length + ': ' + text.replace(/^\d+\.\s*/, '');
+      
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({preventScroll: true});
+      }
+    }
+
+    if (codelab.hasAttribute('google-codelab-ready')) { setup(); return; }
+    var ready = new MutationObserver(function() {
+      if (codelab.hasAttribute('google-codelab-ready')) { ready.disconnect(); setup(); }
+    });
+    ready.observe(codelab, {attributes: true, attributeFilter: ['google-codelab-ready']});
+  })();
+  </script>
+
+</body>
+</html>

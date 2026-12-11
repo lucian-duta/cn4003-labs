@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-10T12:49:28Z",
+  "id": "cn4003-week-09-lab",
+  "duration": 105,
+  "title": "CN4003 Week 9 Lab: JavaScript",
+  "authors": "CN4003 teaching team",
+  "summary": "Add a Contact Us page with a form, form validation and JavaScript events to the week 8 website, then practise the lecture’s advanced JavaScript activities.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-09-lab"
+}

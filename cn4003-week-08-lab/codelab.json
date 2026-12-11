@@ -1,0 +1,24 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "updated": "2026-12-10T12:49:22Z",
+  "id": "cn4003-week-08-lab",
+  "duration": 65,
+  "title": "CN4003 Week 8 Lab: Card Layout",
+  "authors": "CN4003 teaching team",
+  "summary": "Use the week 7 project to add a card-based gallery to the home page with HTML and CSS, then link a card to a new project page.",
+  "source": "lab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "web"
+  ],
+  "tags": [
+    "web"
+  ],
+  "lang": "en-GB",
+  "url": "cn4003-week-08-lab"
+}
